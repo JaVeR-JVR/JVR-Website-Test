@@ -1,0 +1,128 @@
+/*
+  JaVeR / JVR — homepage image settings
+
+  To replace an image, upload a new file with the same name into /images.
+  All paths below are relative to this CSS file in the repository root.
+*/
+
+:root {
+  --jvr-hero-image: url("images/hero.jpg");
+  --jvr-project-image: url("images/moai.jpg");
+  --jvr-fieldcut-image: url("images/field-cut.jpg");
+  --jvr-topbar-image: url("images/topbar.jpg");
+  --jvr-ticker-image: url("images/ticker.jpg");
+}
+
+/* HERO: the large panel behind the main JaVeR headline */
+.hero-panel {
+  background-color: #111;
+  background-image: var(--jvr-hero-image);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Keep the checker texture subtle so the photograph remains visible. */
+.hero-panel .checker-field {
+  opacity: 0.08;
+}
+
+/* PROJECT: image behind the MOAI Studio 21 title */
+.project-visual {
+  background-color: #161414;
+  background-image: var(--jvr-project-image);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* NOTE: `deg` must not contain a space. The former `135 deg` was invalid CSS. */
+.project-visual::before {
+  background: linear-gradient(
+    135deg,
+    rgba(8, 8, 8, 0.18),
+    rgba(8, 8, 8, 0.72)
+  );
+  opacity: 1;
+}
+
+.project-visual::after {
+  background: linear-gradient(
+    0deg,
+    rgba(8, 8, 8, 0.55),
+    transparent 75%
+  );
+}
+
+/* OPTIONAL: decorative photos. If these files are absent, the original solid
+   background colours remain as fallbacks. */
+.topbar {
+  background-image:
+    linear-gradient(rgba(9, 9, 9, 0.84), rgba(9, 9, 9, 0.84)),
+    var(--jvr-topbar-image);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.ticker {
+  background-image:
+    linear-gradient(rgba(16, 14, 14, 0.78), rgba(16, 14, 14, 0.78)),
+    var(--jvr-ticker-image);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+
+/* FIELD CUT project cover.
+   Upload your own cover as /images/field-cut.jpg.
+   A dark fallback gradient keeps the card readable until the photo is added. */
+.project-visual[data-project="field-cut"] {
+  background-image:
+    var(--jvr-fieldcut-image),
+    radial-gradient(circle at 72% 28%, #51232d 0%, #211719 42%, #111010 78%);
+  background-position: center, center;
+  background-size: cover, cover;
+}
+
+.fieldcut-wordmark .moai {
+  font-size: clamp(43px, 6.7vw, 82px);
+  letter-spacing: -.105em;
+}
+
+.fieldcut-wordmark .studio {
+  font-size: clamp(37px, 4.5vw, 52px);
+}
+
+.fieldcut-wordmark small {
+  display: block;
+  margin-top: 13px;
+  color: rgba(255,255,255,.82);
+  font: 8px var(--mono);
+  letter-spacing: .16em;
+}
+
+
+/* FIELD CUT typography refinement */
+.project-visual[data-project="field-cut"] .fieldcut-wordmark .moai {
+  letter-spacing: .015em;
+}
+.project-visual[data-project="field-cut"] .fieldcut-wordmark .studio {
+  letter-spacing: .015em;
+}
+.project-info h3.fieldcut-title {
+  letter-spacing: -.025em;
+}
+
+
+/* Decorative square on INDEX 001: replace by uploading /images/index-tile.jpg.
+   The original checker pattern remains as a fallback until the image exists. */
+.floating-tile {
+  background-image:
+    url("images/index-tile.jpg"),
+    repeating-conic-gradient(#e8e4de 0% 25%, #141212 0% 50%);
+  background-position: center, 50% 50%;
+  background-size: cover, 24px 24px;
+  background-repeat: no-repeat, repeat;
+}
