@@ -4,9 +4,20 @@ Public test copy of the main JaVeR / JVR project index.
 
 - Source repository: https://github.com/JaVeR-JVR/JaVeR-JVR.github.io
 - Test site URL: https://javer-jvr.github.io/JVR-Website-Test/
-- HTML, CSS, and the website's main image assets are mirrored from the source repository.
-- The stylesheet path is relative, so it works from the GitHub Pages project subdirectory.
-- The small decorative brand tile uses the original CSS fallback rather than a redundant, multi-megabyte JPEG file incorrectly named `jvr-mark.png`. The unused duplicate `index-tile.jpg.jpg` is not copied.
+- HTML, CSS, and image assets are maintained independently from the main site.
+- The stylesheet and image paths are relative so the project works from the GitHub Pages subdirectory.
+
+## Account interface preview
+
+The test copy now includes an account dialog with:
+- Sign-in by username and password.
+- Account registration with username, password, and confirmation.
+- An optional “Remember me” browser-session choice.
+- An explanation of optional Telegram / Discord second-factor approval.
+
+**This is currently an interface preview only.** It does not submit, transmit, or store credentials. The account API, D1 migration, cookie/CORS deployment design, and bot-based 2FA are not active yet. Do not enter a real password in this preview.
+
+The current site is hosted on GitHub Pages under github.io, while the existing development API uses workers.dev. A secure browser session integration needs a reviewed same-site domain or other explicit authentication transport design before connecting these origins.
 
 ## Publishing
 

@@ -11,13 +11,15 @@
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--black);color:var(--white);font:15px/1.55 var(--sans);letter-spacing:-.018em;overflow-x:hidden}body:before{content:"";position:fixed;inset:0;z-index:20;pointer-events:none;opacity:.045;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.84' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E")}
     a{color:inherit;text-decoration:none}a:hover{color:var(--sakura)}a:focus-visible,button:focus-visible{outline:2px solid var(--sakura);outline-offset:4px}.wrap{width:min(calc(100% - 48px),var(--max));margin-inline:auto}.mono,.eyebrow,.nav,.micro,.meta,.tag,.footer-note{font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase}.eyebrow{display:flex;align-items:center;gap:10px;font-size:10px;color:var(--sakura)}.eyebrow:before{content:"";width:24px;height:1px;background:var(--red)}.muted{color:var(--muted)}
     .topbar{position:sticky;top:0;z-index:10;border-bottom:1px solid #292422;background:rgba(9,9,9,.9);backdrop-filter:blur(18px)}.topbar-inner{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:11px;min-width:max-content}.brand-mark{position:relative;overflow:hidden;width:37px;height:37px;border:1px solid #70645f;background:repeating-conic-gradient(#f0ece6 0% 25%,#171515 0% 50%) 50%/14px 14px;display:grid;place-items:center}.brand-mark-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}.brand-mark span{width:19px;height:19px;display:grid;place-items:center;background:var(--red);font:10px var(--mono);font-weight:bold;color:white}.brand-name{font-size:13px;font-weight:850;letter-spacing:-.04em}.brand-sub{display:block;color:var(--muted);font:9px var(--mono);letter-spacing:.08em;margin-top:1px}.nav{display:flex;gap:25px;font-size:10px;color:#c8c1ba}.nav a:hover{color:var(--sakura)}.top-actions{display:flex;align-items:center;gap:10px}.lang{font:10px var(--mono);letter-spacing:.05em;padding:8px 10px;border:1px solid #544944;background:transparent;color:var(--white);cursor:pointer}.lang:hover{border-color:var(--sakura);color:var(--sakura)}
+    .account-open{display:inline-flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid #65514d;background:#171312;color:var(--white);font:10px var(--mono);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:border-color .2s,color .2s,background .2s}.account-open:hover{border-color:var(--sakura);color:var(--sakura);background:#201719}.account-open svg{width:14px;height:14px;flex:none}
+    .account-modal[hidden]{display:none}.account-modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px}.account-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(8px)}.account-dialog{position:relative;width:min(100%,470px);max-height:min(90vh,760px);overflow:auto;border:1px solid #5b4944;background:#100e0e;box-shadow:0 24px 90px #000b;padding:clamp(22px,5vw,36px)}.account-dialog:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--red)}.account-dialog-head{display:flex;justify-content:space-between;align-items:start;gap:18px}.account-kicker{font:9px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--sakura)}.account-title{font-size:clamp(35px,8vw,48px);line-height:.95;letter-spacing:-.075em;margin:12px 0 9px}.account-title em{font:italic 400 .9em var(--serif);color:var(--sakura)}.account-intro{font-size:12px;color:#aaa19a;line-height:1.75;margin:0 0 25px;max-width:360px}.account-close{width:34px;height:34px;border:1px solid #54423e;background:transparent;color:#e8dfd8;font:18px var(--sans);cursor:pointer}.account-close:hover{border-color:var(--sakura);color:var(--sakura)}.account-tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #443834;margin-bottom:22px}.account-tab{padding:12px 9px;border:0;border-bottom:2px solid transparent;background:transparent;color:#928780;font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}.account-tab[aria-selected="true"]{border-bottom-color:var(--red);color:#fff}.account-form{display:grid;gap:15px}.account-form[hidden]{display:none}.account-field{display:grid;gap:7px}.account-field label{font:9px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#b9aea6}.account-field input{width:100%;min-height:45px;padding:11px 12px;border:1px solid #4a3e39;border-radius:0;background:#171313;color:#f5f1ec;font:13px var(--sans);outline:none}.account-field input:focus{border-color:var(--sakura);box-shadow:0 0 0 2px #e7a2b022}.account-field input::placeholder{color:#665c57}.account-hint{font:10px/1.6 var(--sans);color:#827871}.account-options{display:flex;align-items:flex-start;gap:10px;padding:2px 0}.account-options input{width:15px;height:15px;margin:2px 0 0;accent-color:var(--red);flex:none}.account-options label{font-size:11px;color:#ddd4cc;line-height:1.55}.account-options small{display:block;color:#867c75;font-size:10px}.account-submit{width:100%;min-height:45px;border:1px solid var(--red);background:var(--red);color:#fff;font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}.account-submit:hover{background:#e02d43;border-color:#e02d43}.account-feedback{min-height:38px;padding:10px 11px;border:1px solid #413633;background:#171313;color:#c9beb6;font-size:10px;line-height:1.6}.account-feedback[data-state="error"]{border-color:#8b2631;color:#f0a3ab}.account-feedback[data-state="info"]{border-color:#51423d}.account-security-note{margin-top:19px;padding-top:16px;border-top:1px solid #342c29;color:#867c75;font-size:10px;line-height:1.7}.account-security-note strong{display:block;color:#c7bbb2;font:9px var(--mono);letter-spacing:.08em;text-transform:uppercase;margin-bottom:5px}.account-preview-label{display:flex;justify-content:space-between;gap:12px;margin-top:17px;color:#746a64;font:8px var(--mono);letter-spacing:.08em;text-transform:uppercase}.account-preview-label span:last-child{color:var(--sakura)}
     .hero{padding:47px 0 33px}.hero-head{display:flex;justify-content:space-between;align-items:start;gap:18px;margin-bottom:18px}.hero-identity{display:grid;gap:12px}.index-social{display:grid;gap:6px;margin-top:20px;color:#8e857e;font:8px var(--mono);letter-spacing:.08em;text-transform:uppercase}.index-social nav{display:flex;flex-wrap:wrap;gap:6px 13px;color:#b9afa8;font:8px var(--mono);letter-spacing:.05em}.index-social a{padding:2px 0;border-bottom:1px solid #403633;white-space:nowrap}.index-social a:hover{color:var(--sakura);border-color:var(--sakura)}.hero-code{text-align:right;color:#8e8780;font:9px/1.8 var(--mono);letter-spacing:.06em}.hero-panel{position:relative;isolation:isolate;overflow:hidden;min-height:520px;border:1px solid #4a413d;background:#111;display:flex;align-items:flex-end}.checker-field{position:absolute;inset:0;z-index:-3;background-color:#111;background-image:linear-gradient(45deg,#777 25%,transparent 25%),linear-gradient(-45deg,#777 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#777 75%),linear-gradient(-45deg,transparent 75%,#777 75%);background-size:72px 72px;background-position:0 0,0 36px,36px -36px,-36px 0;opacity:.66;mask-image:linear-gradient(90deg,#000 0%,#000 53%,transparent 100%)}.hero-panel:after{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(8,8,8,.92),rgba(8,8,8,.72) 40%,rgba(8,8,8,.1) 82%),linear-gradient(0deg,rgba(8,8,8,.82),transparent 62%)}.hero-grid{position:absolute;inset:0;z-index:-1;opacity:.19;background-image:linear-gradient(rgba(255,255,255,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.16) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(90deg,#000,transparent 90%)}.hero-copy{padding:clamp(28px,5.5vw,68px);max-width:790px;padding-bottom:clamp(44px,7vw,82px)}.hero-title{margin:19px 0 22px;font-size:clamp(65px,11vw,135px);line-height:.78;letter-spacing:-.095em;font-weight:900}.hero-title span{display:block;color:var(--sakura);font:italic 400 .77em/.98 var(--serif);letter-spacing:-.075em;margin-top:12px}.hero-desc{max-width:480px;color:#e2dcd6;font-size:clamp(14px,1.7vw,17px);line-height:1.7;margin:0}.hero-quote{max-width:430px;margin-top:26px;padding-left:14px;border-left:2px solid var(--red);font-size:12px;color:#fff}.hero-quote small{display:block;color:#b9afa8;font:9px var(--mono);letter-spacing:.08em;text-transform:uppercase;margin-top:7px}.hero-meta{position:absolute;right:18px;bottom:18px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}.chip{padding:7px 9px;background:#080808a8;border:1px solid #ffffff53;font:9px var(--mono);letter-spacing:.07em;text-transform:uppercase}.chip.red{background:var(--red);border-color:var(--red)}.torii{position:absolute;right:8%;top:7%;width:min(32vw,330px);filter:drop-shadow(0 7px 20px #0008);opacity:.95}.floating-tile{position:absolute;right:7%;bottom:24%;width:clamp(82px,12vw,142px);aspect-ratio:1;border:5px solid #080808;box-shadow:0 16px 44px #0009;transform:rotate(5deg);background:repeating-conic-gradient(#e8e4de 0% 25%,#141212 0% 50%) 50%/24px 24px}.floating-tile:after{content:"JVR";position:absolute;right:-9px;bottom:7px;background:var(--red);color:#fff;padding:4px 6px;font:9px var(--mono)}.petal{position:absolute;width:12px;height:17px;background:var(--sakura);border-radius:100% 0 100% 0;opacity:.7;transform:rotate(36deg)}.petal.one{right:17%;top:23%}.petal.two{right:4%;top:47%;transform:rotate(73deg) scale(.7)}.petal.three{left:49%;top:12%;transform:rotate(-25deg) scale(.8)}.hero-under{display:flex;justify-content:space-between;gap:15px;padding-top:13px;color:#8f8780;font:9px var(--mono);letter-spacing:.06em;text-transform:uppercase}.hero-under strong{color:var(--sakura);font-weight:400}
     .ticker{overflow:hidden;white-space:nowrap;border-block:1px solid #352c29;background:#100e0e}.ticker-inner{display:flex;justify-content:space-between;gap:28px;min-height:44px;align-items:center;font:9px var(--mono);letter-spacing:.13em;text-transform:uppercase;color:#d7d0ca}.ticker b{font-weight:400;color:var(--red)}.ticker i{font-style:normal;color:var(--sakura);font-size:16px}
     .projects{padding:clamp(58px,8vw,95px) 0 84px;border-bottom:1px solid #2d2825}.section-head{display:flex;justify-content:space-between;align-items:end;gap:28px;margin-bottom:28px}.section-title{font-size:clamp(36px,6vw,67px);line-height:.91;letter-spacing:-.08em;margin:13px 0 0;font-weight:850}.section-title em{color:var(--sakura);font:italic 400 .95em var(--serif);letter-spacing:-.06em}.section-note{max-width:330px;margin:0;color:#aba39c;font-size:12px;line-height:1.8}.project-card{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);border:1px solid #4a413d;background:#111010;transition:border-color .2s,transform .2s}.project-card:hover{border-color:#8b6669;transform:translateY(-2px)}.project-visual{min-height:310px;position:relative;overflow:hidden;background:#161414;border-right:1px solid #413633;display:flex;align-items:center;justify-content:center}.project-visual:before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(#6b6864 0% 25%,#171615 0% 50%) 50%/34px 34px;opacity:.66}.project-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#080808c9,transparent 75%)}.project-wordmark{position:relative;z-index:1;text-align:center;text-shadow:0 5px 24px #000}.project-wordmark .moai{display:block;color:#f3eee7;font-size:clamp(48px,7vw,86px);font-weight:950;line-height:.78;letter-spacing:-.09em}.project-wordmark .studio{display:block;color:var(--sakura);font:italic 400 clamp(29px,4vw,47px)/1.1 var(--serif);letter-spacing:-.07em}.project-index{position:absolute;z-index:2;left:15px;top:15px;color:white;font:9px var(--mono);letter-spacing:.1em}.project-sigil{position:absolute;z-index:2;right:18px;top:17px;width:50px;height:50px}.project-info{padding:clamp(24px,4vw,44px);display:flex;flex-direction:column;align-items:start}.project-topline{display:flex;justify-content:space-between;gap:15px;width:100%;font:9px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#9e958e}.status{color:var(--sakura)}.project-info h3{font-size:clamp(29px,4vw,43px);line-height:.95;letter-spacing:-.07em;margin:24px 0 15px}.project-info h3 span{display:block;color:var(--sakura);font:italic 400 .96em var(--serif);letter-spacing:-.055em;margin-top:5px}.project-info p{margin:0;color:#bcb3ac;max-width:420px;font-size:13px;line-height:1.8}.tags{display:flex;gap:7px;flex-wrap:wrap;margin:20px 0 29px}.tag{font-size:8px;padding:6px 8px;border:1px solid #423b36;color:#d1c9c2}.project-links{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:auto}.button{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:12px 15px;border:1px solid #65514d;background:transparent;color:#f5f1ec;font:10px var(--mono);letter-spacing:.06em;text-transform:uppercase;transition:background .2s,border-color .2s,color .2s}.button:hover{border-color:var(--sakura);color:var(--sakura)}.button.primary{background:var(--red);border-color:var(--red);color:white}.button.primary:hover{background:#e02d43;border-color:#e02d43;color:white}.text-link{font:9px var(--mono);color:#aaa099;text-transform:uppercase;letter-spacing:.05em;padding:9px}.text-link:hover{color:var(--sakura)}.next-line{margin-top:17px;display:flex;justify-content:space-between;gap:15px;align-items:center;padding:16px 0;border-top:1px solid #302a27;color:#827a74;font:9px var(--mono);letter-spacing:.07em;text-transform:uppercase}.next-line span:last-child{color:var(--sakura)}
     .footer{padding:28px 0 23px}.footer-social{margin-top:24px;padding-top:16px;border-top:1px solid #302a27}.footer-social-label{color:#8e857e;font:9px var(--mono);letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}.social-list{display:flex;flex-wrap:wrap;gap:8px 18px;font:9px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#b9afa8}.social-list a{padding:4px 0;border-bottom:1px solid #403633}.social-list a:hover{color:var(--sakura);border-color:var(--sakura)}.footer-main{display:flex;justify-content:space-between;align-items:start;gap:25px}.footer-name{font-weight:900;font-size:clamp(24px,3vw,35px);letter-spacing:-.08em}.footer-name span{color:var(--red)}.footer-desc{max-width:460px;color:#8e857e;font-size:11px;line-height:1.8;margin-top:6px}.footer-credit{text-align:right;color:#a49a92;font:9px/1.8 var(--mono);letter-spacing:.04em;text-transform:uppercase}.footer-credit strong{display:block;color:var(--sakura);font-weight:400}.footer-bottom{margin-top:24px;padding-top:16px;border-top:1px solid #302a27;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#716a64;font:8px var(--mono);letter-spacing:.06em;text-transform:uppercase}.footer-links{display:flex;gap:16px;flex-wrap:wrap}
     [data-i18n]{transition:opacity .12s} .hidden{display:none!important}
     @media(max-width:760px){.nav{gap:13px}.hero-panel{min-height:490px}.torii{right:1%;top:7%;width:39vw}.floating-tile{right:4%;bottom:29%}.section-head{display:block}.section-note{margin-top:19px;max-width:520px}.project-card{grid-template-columns:1fr}.project-visual{min-height:260px;border-right:0;border-bottom:1px solid #413633}.project-visual .project-wordmark .moai{font-size:77px}.project-info{min-height:320px}}
-    @media(max-width:540px){.wrap{width:calc(100% - 28px)}.topbar-inner{min-height:63px;gap:10px}.brand-mark{width:32px;height:32px}.brand-name{font-size:12px}.brand-sub{font-size:8px}.nav{display:none}.hero{padding-top:26px}.hero-head{margin-bottom:13px}.hero-identity{gap:10px}.index-social nav{gap:7px 10px}.index-social nav a{font-size:7px}.hero-code{font-size:8px}.hero-panel{min-height:515px}.hero-copy{padding:22px;padding-bottom:93px}.hero-title{font-size:clamp(61px,17vw,88px);margin:19px 0 21px}.hero-desc{font-size:14px}.hero-quote{font-size:11px;margin-top:20px}.hero-meta{left:14px;right:14px;bottom:13px;justify-content:start;font-size:8px}.chip{font-size:8px;padding:6px 7px}.torii{width:43vw;top:10%;right:-1%}.floating-tile{width:82px;top:35%;bottom:auto;right:16px;border-width:4px;background-size:20px 20px}.petal.one{right:21%;top:20%}.hero-under{font-size:8px;line-height:1.7}.ticker-inner{justify-content:flex-start;gap:24px;padding:0 14px;font-size:8px}.projects{padding:62px 0}.section-title{font-size:clamp(38px,12vw,54px)}.project-visual{min-height:235px}.project-visual .project-wordmark .moai{font-size:68px}.project-info{padding:23px;min-height:335px}.project-info h3{font-size:34px;margin-top:22px}.project-links{gap:6px}.button{padding:11px 12px;font-size:9px}.footer-main{display:block}.footer-credit{text-align:left;margin-top:17px}.footer-bottom{flex-direction:column}.social-list{gap:9px 15px}}
+    @media(max-width:540px){.top-actions{gap:6px}.account-open{gap:5px;padding:7px 8px;font-size:8px}.lang{padding:7px 8px;font-size:8px}.wrap{width:calc(100% - 28px)}.topbar-inner{min-height:63px;gap:10px}.brand-mark{width:32px;height:32px}.brand-name{font-size:12px}.brand-sub{font-size:8px}.nav{display:none}.hero{padding-top:26px}.hero-head{margin-bottom:13px}.hero-identity{gap:10px}.index-social nav{gap:7px 10px}.index-social nav a{font-size:7px}.hero-code{font-size:8px}.hero-panel{min-height:515px}.hero-copy{padding:22px;padding-bottom:93px}.hero-title{font-size:clamp(61px,17vw,88px);margin:19px 0 21px}.hero-desc{font-size:14px}.hero-quote{font-size:11px;margin-top:20px}.hero-meta{left:14px;right:14px;bottom:13px;justify-content:start;font-size:8px}.chip{font-size:8px;padding:6px 7px}.torii{width:43vw;top:10%;right:-1%}.floating-tile{width:82px;top:35%;bottom:auto;right:16px;border-width:4px;background-size:20px 20px}.petal.one{right:21%;top:20%}.hero-under{font-size:8px;line-height:1.7}.ticker-inner{justify-content:flex-start;gap:24px;padding:0 14px;font-size:8px}.projects{padding:62px 0}.section-title{font-size:clamp(38px,12vw,54px)}.project-visual{min-height:235px}.project-visual .project-wordmark .moai{font-size:68px}.project-info{padding:23px;min-height:335px}.project-info h3{font-size:34px;margin-top:22px}.project-links{gap:6px}.button{padding:11px 12px;font-size:9px}.footer-main{display:block}.footer-credit{text-align:left;margin-top:17px}.footer-bottom{flex-direction:column}.social-list{gap:9px 15px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
   </style>
   <link rel="stylesheet" href="images.css?v=3">
@@ -35,7 +37,13 @@
         <a href="#about" data-en="About" data-ru="О странице">About</a>
         <a href="https://github.com/JaVeR-JVR" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </nav>
-      <div class="top-actions"><button class="lang" type="button" id="langToggle" aria-label="Switch language">RU / EN</button></div>
+      <div class="top-actions">
+        <button class="account-open" type="button" id="accountOpen" aria-haspopup="dialog" aria-controls="accountModal">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="6.2" r="3.1" stroke="currentColor" stroke-width="1.4"/><path d="M3.8 17c.7-3.1 2.8-4.7 6.2-4.7s5.5 1.6 6.2 4.7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          <span data-en="ACCOUNT" data-ru="АККАУНТ">ACCOUNT</span>
+        </button>
+        <button class="lang" type="button" id="langToggle" aria-label="Switch language">RU / EN</button>
+      </div>
     </div>
   </header>
 
@@ -140,6 +148,70 @@
     </section>
   </main>
 
+  <section class="account-modal" id="accountModal" hidden aria-hidden="true">
+    <div class="account-backdrop" data-account-close></div>
+    <div class="account-dialog" role="dialog" aria-modal="true" aria-labelledby="accountTitle" aria-describedby="accountIntro">
+      <div class="account-dialog-head">
+        <div>
+          <div class="account-kicker" data-en="JVR IDENTITY / ACCESS GATE" data-ru="JVR IDENTITY / ДОСТУП К АККАУНТУ">JVR IDENTITY / ACCESS GATE</div>
+          <h2 class="account-title" id="accountTitle" data-en="JVR <em>Account.</em>" data-ru="JVR <em>Account.</em>">JVR <em>Account.</em></h2>
+        </div>
+        <button class="account-close" type="button" id="accountClose" aria-label="Close account window">×</button>
+      </div>
+      <p class="account-intro" id="accountIntro" data-en="One account for JVR projects. Sign in with your username and password, or create a new account." data-ru="Один аккаунт для проектов JVR. Войдите по имени пользователя и паролю или создайте новый аккаунт.">One account for JVR projects. Sign in with your username and password, or create a new account.</p>
+
+      <div class="account-tabs" role="tablist" aria-label="Account action">
+        <button class="account-tab" type="button" role="tab" id="loginTab" aria-selected="true" aria-controls="loginPanel" data-auth-tab="login" data-en="SIGN IN" data-ru="ВОЙТИ">SIGN IN</button>
+        <button class="account-tab" type="button" role="tab" id="registerTab" aria-selected="false" aria-controls="registerPanel" data-auth-tab="register" data-en="CREATE ACCOUNT" data-ru="РЕГИСТРАЦИЯ">CREATE ACCOUNT</button>
+      </div>
+
+      <form class="account-form" id="loginPanel" role="tabpanel" aria-labelledby="loginTab">
+        <div class="account-field">
+          <label for="loginUsername" data-en="USERNAME" data-ru="ИМЯ ПОЛЬЗОВАТЕЛЯ">USERNAME</label>
+          <input id="loginUsername" name="username" type="text" autocomplete="username" minlength="3" maxlength="24" placeholder="jvr_user" required>
+        </div>
+        <div class="account-field">
+          <label for="loginPassword" data-en="PASSWORD" data-ru="ПАРОЛЬ">PASSWORD</label>
+          <input id="loginPassword" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <div class="account-options">
+          <input id="rememberMe" name="rememberMe" type="checkbox">
+          <label for="rememberMe">
+            <span data-en="Remember me on this browser" data-ru="Запомнить меня в этом браузере">Remember me on this browser</span>
+            <small data-en="Keeps your session active. Your password is never saved in the browser." data-ru="Сохраняет активную сессию. Пароль не сохраняется в браузере.">Keeps your session active. Your password is never saved in the browser.</small>
+          </label>
+        </div>
+        <button class="account-submit" type="submit" data-en="SIGN IN →" data-ru="ВОЙТИ →">SIGN IN →</button>
+      </form>
+
+      <form class="account-form" id="registerPanel" role="tabpanel" aria-labelledby="registerTab" hidden>
+        <div class="account-field">
+          <label for="registerUsername" data-en="CHOOSE USERNAME" data-ru="ПРИДУМАЙТЕ ИМЯ ПОЛЬЗОВАТЕЛЯ">CHOOSE USERNAME</label>
+          <input id="registerUsername" name="username" type="text" autocomplete="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9][A-Za-z0-9._-]{1,22}[A-Za-z0-9]" placeholder="jvr_user" required>
+          <div class="account-hint" data-en="3–24 characters. Latin letters, numbers, dot, underscore or hyphen." data-ru="3–24 символа. Латиница, цифры, точка, нижнее подчёркивание или дефис.">3–24 characters. Latin letters, numbers, dot, underscore or hyphen.</div>
+        </div>
+        <div class="account-field">
+          <label for="registerPassword" data-en="CREATE PASSWORD" data-ru="СОЗДАЙТЕ ПАРОЛЬ">CREATE PASSWORD</label>
+          <input id="registerPassword" name="new-password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required>
+          <div class="account-hint" data-en="Use at least 12 characters. A unique passphrase is recommended." data-ru="Не менее 12 символов. Рекомендуется уникальная парольная фраза.">Use at least 12 characters. A unique passphrase is recommended.</div>
+        </div>
+        <div class="account-field">
+          <label for="registerPasswordConfirm" data-en="CONFIRM PASSWORD" data-ru="ПОВТОРИТЕ ПАРОЛЬ">CONFIRM PASSWORD</label>
+          <input id="registerPasswordConfirm" name="new-password-confirm" type="password" autocomplete="new-password" minlength="12" maxlength="128" required>
+        </div>
+        <button class="account-submit" type="submit" data-en="CREATE JVR ACCOUNT →" data-ru="СОЗДАТЬ JVR ACCOUNT →">CREATE JVR ACCOUNT →</button>
+      </form>
+
+      <div class="account-feedback" id="accountFeedback" role="status" aria-live="polite" data-state="info" data-en="Preview only — account registration and sign-in are not connected to the backend yet." data-ru="Предпросмотр — регистрация и вход пока не подключены к backend.">Preview only — account registration and sign-in are not connected to the backend yet.</div>
+
+      <div class="account-security-note">
+        <strong data-en="EXTRA SECURITY / OPTIONAL 2FA" data-ru="ДОПОЛНИТЕЛЬНАЯ ЗАЩИТА / 2FA">EXTRA SECURITY / OPTIONAL 2FA</strong>
+        <span data-en="When enabled, a new sign-in will also require approval from a Telegram or Discord account linked in advance. A remembered active session will not ask for approval on every visit." data-ru="При включении новый вход также потребует подтверждения через заранее привязанный Telegram или Discord. Активная запомненная сессия не будет запрашивать подтверждение при каждом посещении.">When enabled, a new sign-in will also require approval from a Telegram or Discord account linked in advance. A remembered active session will not ask for approval on every visit.</span>
+      </div>
+      <div class="account-preview-label"><span>JVR_PROD / ACCOUNT SYSTEM</span><span data-en="TEST INTERFACE" data-ru="ТЕСТОВЫЙ ИНТЕРФЕЙС">TEST INTERFACE</span></div>
+    </div>
+  </section>
+
   <footer class="footer" id="about">
     <div class="wrap">
       <div class="footer-main">
@@ -172,6 +244,107 @@
       toggle.addEventListener('click',()=>applyLanguage(lang==='en'?'ru':'en'));
       applyLanguage(lang);
       document.getElementById('year').textContent=new Date().getFullYear();
+    })();
+  </script>
+  <script>
+    (function(){
+      const modal = document.getElementById('accountModal');
+      const openButton = document.getElementById('accountOpen');
+      const closeButton = document.getElementById('accountClose');
+      const feedback = document.getElementById('accountFeedback');
+      const loginForm = document.getElementById('loginPanel');
+      const registerForm = document.getElementById('registerPanel');
+      const tabs = Array.from(document.querySelectorAll('[data-auth-tab]'));
+      let previousFocus = null;
+
+      function currentLanguage(){
+        return document.documentElement.lang === 'ru' ? 'ru' : 'en';
+      }
+
+      function message(en, ru, state){
+        feedback.textContent = currentLanguage() === 'ru' ? ru : en;
+        feedback.dataset.state = state || 'info';
+      }
+
+      function openModal(){
+        previousFocus = document.activeElement;
+        modal.hidden = false;
+        modal.setAttribute('aria-hidden','false');
+        document.body.style.overflow = 'hidden';
+        window.setTimeout(()=>document.getElementById('loginUsername').focus(),0);
+      }
+
+      function closeModal(){
+        modal.hidden = true;
+        modal.setAttribute('aria-hidden','true');
+        document.body.style.overflow = '';
+        if(previousFocus && typeof previousFocus.focus === 'function') previousFocus.focus();
+      }
+
+      function setTab(name){
+        const login = name === 'login';
+        loginForm.hidden = !login;
+        registerForm.hidden = login;
+        tabs.forEach(tab=>tab.setAttribute('aria-selected',String(tab.dataset.authTab === name)));
+        message(
+          'Preview only — account registration and sign-in are not connected to the backend yet.',
+          'Предпросмотр — регистрация и вход пока не подключены к backend.',
+          'info'
+        );
+        window.setTimeout(()=>{
+          const target = login ? document.getElementById('loginUsername') : document.getElementById('registerUsername');
+          target.focus();
+        },0);
+      }
+
+      openButton.addEventListener('click',openModal);
+      closeButton.addEventListener('click',closeModal);
+      modal.querySelector('[data-account-close]').addEventListener('click',closeModal);
+      tabs.forEach(tab=>tab.addEventListener('click',()=>setTab(tab.dataset.authTab)));
+      document.addEventListener('keydown',event=>{
+        if(modal.hidden) return;
+        if(event.key === 'Escape') closeModal();
+        if(event.key === 'Tab'){
+          const focusable = Array.from(modal.querySelectorAll('button:not([disabled]),input:not([disabled]),[href]'))
+            .filter(element=>!element.closest('[hidden]'));
+          if(!focusable.length) return;
+          const first = focusable[0];
+          const last = focusable[focusable.length-1];
+          if(event.shiftKey && document.activeElement === first){
+            event.preventDefault(); last.focus();
+          }else if(!event.shiftKey && document.activeElement === last){
+            event.preventDefault(); first.focus();
+          }
+        }
+      });
+
+      loginForm.addEventListener('submit',event=>{
+        event.preventDefault();
+        message(
+          'The account API is not connected yet. No credentials were sent or stored. This form is currently a UI preview.',
+          'API аккаунтов пока не подключён. Данные не отправлялись и не сохранялись. Сейчас это только предпросмотр интерфейса.',
+          'info'
+        );
+        document.getElementById('loginPassword').value = '';
+      });
+
+      registerForm.addEventListener('submit',event=>{
+        event.preventDefault();
+        const password = document.getElementById('registerPassword');
+        const confirmation = document.getElementById('registerPasswordConfirm');
+        if(password.value !== confirmation.value){
+          message('The passwords do not match.','Пароли не совпадают.','error');
+          confirmation.focus();
+          return;
+        }
+        message(
+          'The account API is not connected yet. No account was created and no credentials were sent or stored.',
+          'API аккаунтов пока не подключён. Аккаунт не создан, данные не отправлялись и не сохранялись.',
+          'info'
+        );
+        password.value = '';
+        confirmation.value = '';
+      });
     })();
   </script>
 </body>
