@@ -27,6 +27,8 @@
     passwordChanged: ["Password updated. Other sessions have been signed out.", "Пароль изменён. Остальные активные сессии завершены."],
     profileSaved: ["Profile updated.", "Профиль обновлён."],
     usernameTaken: ["That username is already in use.", "Это имя пользователя уже занято."],
+    usernameUnchanged: ["That is already your current username.", "Это уже ваше текущее имя пользователя."],
+    passwordUnchanged: ["Choose a password different from your current one.", "Новый пароль должен отличаться от текущего."],
     avatarSaved: ["Avatar updated.", "Аватар обновлён."],
     avatarInvalid: ["Choose a PNG, JPEG or WebP image up to 512 KB.", "Выберите PNG, JPEG или WebP до 512 КБ."],
     twoFactorSetup: ["Scan or manually enter the secret in your authenticator app, then enter its current 6-digit code.", "Добавьте секрет в приложение-аутентификатор вручную, затем введите текущий 6-значный код."],
@@ -141,6 +143,8 @@
     switch (error.message) {
       case "invalid_credentials": return "invalidCredentials";
       case "username_already_exists": return "usernameTaken";
+      case "username_unchanged": return "usernameUnchanged";
+      case "password_unchanged": return "passwordUnchanged";
       case "invalid_username": return "invalidUsername";
       case "weak_password": return "passwordWeak";
       case "invalid_username": return "invalidUsername";
