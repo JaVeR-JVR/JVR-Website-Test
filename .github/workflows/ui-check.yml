@@ -24,11 +24,14 @@ jobs:
           node --check account-config.js
           node --check site.js
           node --check account.js
+          node --check settings.js
       - name: Verify on-site username and password forms
         run: |
           grep -q 'id="loginPassword"' index.html
           grep -q 'id="registerPassword"' index.html
           grep -q 'id="registerPasswordConfirm"' index.html
+          grep -q 'id="individualId"' settings.html
+          grep -q 'id="enableTwoFactorCode"' settings.html
           if grep -Eiq 'auth0|loginWithRedirect|handleRedirectCallback|cdn.auth0.com' index.html account.js account-config.js; then
             echo "The website must not depend on Auth0 or an external identity-provider redirect."
             exit 1
