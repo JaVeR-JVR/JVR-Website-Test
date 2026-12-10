@@ -3,8 +3,8 @@
 
   const config = window.JVR_ACCOUNT_CONFIG || {};
   const API_BASE = String(config.apiBaseUrl || "").trim().replace(/\/+$/, "");
-  const STORAGE_KEY = "jvr.auth.session";
-  const EXPIRY_KEY = "jvr.auth.expiry";
+  const STORAGE_KEY = "jvr.telegram.session";
+  const EXPIRY_KEY = "jvr.telegram.expiry";
   const modal = document.getElementById("accountModal");
   const openButton = document.getElementById("accountOpen");
   const closeButton = document.getElementById("accountClose");
