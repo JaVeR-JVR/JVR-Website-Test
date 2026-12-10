@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="Manage your JVR account profile and security settings.">
+  <title>JVR Account Settings</title>
+  <link rel="stylesheet" href="settings.css?v=1">
+  <script src="account-config.js?v=8881397" defer></script>
+  <script src="settings.js?v=1" defer></script>
+</head>
+<body>
+  <header class="settings-topbar">
+    <a class="brand" href="./#top" aria-label="Back to JVR homepage">
+      <span class="brand-mark">J</span>
+      <span><strong>JaVeR / JVR</strong><small>ACCOUNT SETTINGS</small></span>
+    </a>
+    <div class="top-actions">
+      <button id="languageToggle" class="quiet-button" type="button">EN / RU</button>
+      <a class="quiet-button" href="./#top" data-en="← HOME" data-ru="← НА ГЛАВНУЮ">← HOME</a>
+      <button id="signOut" class="quiet-button signout" type="button" data-en="SIGN OUT" data-ru="ВЫЙТИ">SIGN OUT</button>
+    </div>
+  </header>
+
+  <main class="settings-shell">
+    <section class="page-heading">
+      <div class="eyebrow" data-en="JVR IDENTITY / PERSONAL CONTROL" data-ru="JVR IDENTITY / ЛИЧНЫЕ НАСТРОЙКИ">JVR IDENTITY / PERSONAL CONTROL</div>
+      <h1 data-en="Account <em>settings.</em>" data-ru="Настройки <em>аккаунта.</em>">Account <em>settings.</em></h1>
+      <p data-en="Manage your public profile, credentials and account security." data-ru="Управляйте профилем, учётными данными и безопасностью аккаунта.">Manage your public profile, credentials and account security.</p>
+    </section>
+
+    <div id="pageStatus" class="page-status" role="status" aria-live="polite" data-en="Loading your account…" data-ru="Загружаем ваш аккаунт…">Loading your account…</div>
+
+    <section id="settingsContent" class="settings-content" hidden>
+      <article class="profile-card">
+        <div class="profile-avatar-wrap">
+          <img id="profileAvatar" class="profile-avatar" alt="JVR account avatar" hidden>
+          <div id="avatarPlaceholder" class="avatar-placeholder" aria-hidden="true">J</div>
+        </div>
+        <div class="profile-summary">
+          <div class="eyebrow" data-en="SIGNED IN AS" data-ru="ВЫ ВОШЛИ КАК">SIGNED IN AS</div>
+          <h2 id="profileUsername">@JVR_USER</h2>
+          <div class="profile-meta">
+            <span id="profileTwoFactor" class="status-chip">2FA OFF</span>
+            <span id="profilePassword" class="status-chip">PASSWORD SET</span>
+          </div>
+        </div>
+        <div class="identity-card">
+          <span class="eyebrow" data-en="INDIVIDUAL ID" data-ru="ИНДИВИДУАЛЬНЫЙ ID">INDIVIDUAL ID</span>
+          <code id="individualId">—</code>
+          <button id="copyIndividualId" class="copy-button" type="button" data-en="COPY ID" data-ru="КОПИРОВАТЬ ID">COPY ID</button>
+          <small data-en="Permanent account identifier. Keep it for JVR identity linking." data-ru="Постоянный идентификатор аккаунта. Сохраните его для привязки JVR ID.">Permanent account identifier. Keep it for JVR identity linking.</small>
+        </div>
+      </article>
+
+      <section class="settings-grid">
+        <article class="settings-card">
+          <div class="card-heading">
+            <div><div class="eyebrow">01 / PROFILE</div><h2 data-en="Avatar" data-ru="Аватар">Avatar</h2></div>
+          </div>
+          <p data-en="Choose a PNG, JPEG or WebP image up to 512 KB." data-ru="Выберите изображение PNG, JPEG или WebP размером до 512 КБ.">Choose a PNG, JPEG or WebP image up to 512 KB.</p>
+          <form id="avatarForm" class="form-stack">
+            <label class="file-picker">
+              <span data-en="CHOOSE IMAGE" data-ru="ВЫБРАТЬ ИЗОБРАЖЕНИЕ">CHOOSE IMAGE</span>
+              <input id="avatarFile" type="file" accept="image/png,image/jpeg,image/webp">
+            </label>
+            <button class="primary-button" type="submit" data-en="SAVE AVATAR →" data-ru="СОХРАНИТЬ АВАТАР →">SAVE AVATAR →</button>
+          </form>
+        </article>
+
+        <article class="settings-card">
+          <div class="card-heading">
+            <div><div class="eyebrow">02 / IDENTITY</div><h2 data-en="Username" data-ru="Имя пользователя">Username</h2></div>
+          </div>
+          <p data-en="Changing your username requires your current password. Your Individual ID will not change." data-ru="Для смены имени пользователя потребуется текущий пароль. Индивидуальный ID останется прежним.">Changing your username requires your current password. Your Individual ID will not change.</p>
+          <form id="usernameForm" class="form-stack">
+            <label><span data-en="NEW USERNAME" data-ru="НОВОЕ ИМЯ ПОЛЬЗОВАТЕЛЯ">NEW USERNAME</span><input id="newUsername" type="text" minlength="3" maxlength="24" pattern="[A-Za-z0-9+._@-]{3,24}" autocomplete="username" required></label>
+            <label><span data-en="CURRENT PASSWORD" data-ru="ТЕКУЩИЙ ПАРОЛЬ">CURRENT PASSWORD</span><input id="usernameCurrentPassword" type="password" maxlength="128" autocomplete="current-password" required></label>
+            <button class="primary-button" type="submit" data-en="UPDATE USERNAME →" data-ru="ИЗМЕНИТЬ ИМЯ →">UPDATE USERNAME →</button>
+          </form>
+        </article>
+
+        <article class="settings-card">
+          <div class="card-heading">
+            <div><div class="eyebrow">03 / CREDENTIALS</div><h2 data-en="Password" data-ru="Пароль">Password</h2></div>
+          </div>
+          <p data-en="Confirm your current password before setting a new one. Use at least 12 characters." data-ru="Сначала подтвердите текущий пароль. Новый пароль должен содержать не менее 12 символов.">Confirm your current password before setting a new one. Use at least 12 characters.</p>
+          <form id="passwordForm" class="form-stack">
+            <label><span data-en="CURRENT PASSWORD" data-ru="ТЕКУЩИЙ ПАРОЛЬ">CURRENT PASSWORD</span><input id="passwordCurrent" type="password" maxlength="128" autocomplete="current-password" required></label>
+            <label><span data-en="NEW PASSWORD" data-ru="НОВЫЙ ПАРОЛЬ">NEW PASSWORD</span><input id="passwordNew" type="password" minlength="12" maxlength="128" autocomplete="new-password" required></label>
+            <label><span data-en="CONFIRM NEW PASSWORD" data-ru="ПОВТОРИТЕ НОВЫЙ ПАРОЛЬ">CONFIRM NEW PASSWORD</span><input id="passwordConfirm" type="password" minlength="12" maxlength="128" autocomplete="new-password" required></label>
+            <button class="primary-button" type="submit" data-en="CHANGE PASSWORD →" data-ru="СМЕНИТЬ ПАРОЛЬ →">CHANGE PASSWORD →</button>
+          </form>
+        </article>
+
+        <article class="settings-card twofa-card">
+          <div class="card-heading">
+            <div><div class="eyebrow">04 / ACCOUNT SECURITY</div><h2 data-en="Two-factor authentication" data-ru="Двухфакторная защита">Two-factor authentication</h2></div>
+            <span id="twoFactorBadge" class="status-chip">OFF</span>
+          </div>
+          <p data-en="Add an authenticator app. You'll need its one-time code each time you sign in with your password." data-ru="Подключите приложение-аутентификатор. Одноразовый код будет нужен при каждом входе вместе с паролем.">Add an authenticator app. You'll need its one-time code each time you sign in with your password.</p>
+
+          <div id="twoFactorOff">
+            <button id="startTwoFactor" class="primary-button" type="button" data-en="CONNECT AUTHENTICATOR →" data-ru="ПОДКЛЮЧИТЬ АУТЕНТИФИКАТОР →">CONNECT AUTHENTICATOR →</button>
+          </div>
+
+          <div id="twoFactorSetup" class="twofa-setup" hidden>
+            <div class="setup-step">
+              <span class="step-number">1</span>
+              <div><strong data-en="Add this account to your authenticator" data-ru="Добавьте аккаунт в приложение-аутентификатор">Add this account to your authenticator</strong><p data-en="Choose manual setup and enter this secret. It is shown only during setup." data-ru="Выберите ручное добавление и введите этот секрет. Он показывается только во время подключения.">Choose manual setup and enter this secret. It is shown only during setup.</p></div>
+            </div>
+            <code id="totpSecret" class="secret-code">••••••••••••••••</code>
+            <div class="setup-facts"><span>6 DIGITS</span><span>30 SECONDS</span><span>SHA-1</span></div>
+            <a id="openAuthenticator" class="text-link" href="#" rel="nofollow" data-en="OPEN AUTHENTICATOR APP ↗" data-ru="ОТКРЫТЬ АУТЕНТИФИКАТОР ↗">OPEN AUTHENTICATOR APP ↗</a>
+            <form id="enableTwoFactorForm" class="form-stack">
+              <label><span data-en="ENTER THE 6-DIGIT CODE" data-ru="ВВЕДИТЕ 6-ЗНАЧНЫЙ КОД">ENTER THE 6-DIGIT CODE</span><input id="enableTwoFactorCode" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" autocomplete="one-time-code" required></label>
+              <button class="primary-button" type="submit" data-en="VERIFY & ENABLE 2FA →" data-ru="ПРОВЕРИТЬ И ВКЛЮЧИТЬ 2FA →">VERIFY & ENABLE 2FA →</button>
+              <button id="cancelTwoFactorSetup" class="text-button" type="button" data-en="CANCEL SETUP" data-ru="ОТМЕНИТЬ ПОДКЛЮЧЕНИЕ">CANCEL SETUP</button>
+            </form>
+          </div>
+
+          <div id="twoFactorOn" hidden>
+            <p class="success-note" data-en="Your account requires a fresh authenticator code at sign-in." data-ru="При входе в аккаунт теперь требуется свежий код аутентификатора.">Your account requires a fresh authenticator code at sign-in.</p>
+            <form id="disableTwoFactorForm" class="form-stack">
+              <label><span data-en="CURRENT PASSWORD" data-ru="ТЕКУЩИЙ ПАРОЛЬ">CURRENT PASSWORD</span><input id="disableTwoFactorPassword" type="password" maxlength="128" autocomplete="current-password" required></label>
+              <label><span data-en="AUTHENTICATOR CODE" data-ru="КОД АУТЕНТИФИКАТОРА">AUTHENTICATOR CODE</span><input id="disableTwoFactorCode" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" autocomplete="one-time-code" required></label>
+              <button class="danger-button" type="submit" data-en="DISABLE 2FA" data-ru="ОТКЛЮЧИТЬ 2FA">DISABLE 2FA</button>
+            </form>
+          </div>
+          <div class="security-note" data-en="Your authenticator secret is encrypted before it is stored. Your Individual ID is not a password or a 2FA secret." data-ru="Секрет аутентификатора шифруется перед сохранением. Индивидуальный ID — это не пароль и не секрет 2FA.">Your authenticator secret is encrypted before it is stored. Your Individual ID is not a password or a 2FA secret.</div>
+        </article>
+      </section>
+      <footer class="settings-footer">JVR PLATFORM / IDENTITY & ACCESS</footer>
+    </section>
+  </main>
+</body>
+</html>
