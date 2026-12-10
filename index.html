@@ -27,6 +27,22 @@
     .account-identity .account-hint{margin-top:0}
     .account-signed-in{display:grid;gap:15px}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+  
+    .account-menu-wrap{position:relative}
+    .account-avatar{width:20px;height:20px;border-radius:50%;object-fit:cover;border:1px solid #78625b;flex:none}
+    .profile-menu{position:absolute;z-index:40;top:calc(100% + 10px);right:0;width:min(280px,calc(100vw - 28px));padding:10px;border:1px solid #65514d;background:#100e0e;box-shadow:0 18px 48px #000b;opacity:0;visibility:hidden;transform:translateY(-8px) scale(.985);transform-origin:top right;transition:opacity .18s ease,transform .18s ease,visibility .18s}
+    .profile-menu.open{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
+    .profile-menu-head{display:flex;align-items:center;gap:11px;padding:10px 9px 13px;border-bottom:1px solid #352b28;margin-bottom:6px;min-width:0}
+    .profile-menu-head img{width:35px;height:35px;object-fit:cover;border-radius:50%;border:1px solid #78625b}
+    .profile-menu-head div{display:grid;gap:3px;min-width:0}
+    .profile-menu-head strong{font-size:12px;color:#f5f4f1;overflow-wrap:anywhere}
+    .profile-menu-head small{font:8px var(--mono);letter-spacing:.13em;color:#938780}
+    .profile-menu a,.profile-menu button{display:flex;width:100%;padding:12px 10px;border:0;background:transparent;color:#e7dfd9;text-align:left;font:9px var(--mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+    .profile-menu a:hover,.profile-menu button:hover{background:#21191a;color:var(--sakura)}
+    .profile-menu button{border-top:1px solid #352b28;color:#c58d8d}
+    #loginTwoFactorPanel .account-tab{width:100%;margin-top:5px}
+    @media(prefers-reduced-motion:reduce){.profile-menu{transition:none}}
+
   </style>
   <link rel="stylesheet" href="images.css?v=3">
 </head>
@@ -44,10 +60,21 @@
         <a href="https://github.com/JaVeR-JVR" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </nav>
       <div class="top-actions">
-        <button class="account-open" type="button" id="accountOpen" aria-haspopup="dialog" aria-controls="accountModal">
-          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="6.2" r="3.1" stroke="currentColor" stroke-width="1.4"/><path d="M3.8 17c.7-3.1 2.8-4.7 6.2-4.7s5.5 1.6 6.2 4.7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-          <span data-en="ACCOUNT" data-ru="АККАУНТ">ACCOUNT</span>
-        </button>
+        <div class="account-menu-wrap" id="accountMenuWrap">
+          <button class="account-open" type="button" id="accountOpen" aria-haspopup="true" aria-controls="profileMenu accountModal" aria-expanded="false">
+            <img id="accountAvatar" class="account-avatar" alt="" hidden>
+            <svg id="accountIcon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="6.2" r="3.1" stroke="currentColor" stroke-width="1.4"/><path d="M3.8 17c.7-3.1 2.8-4.7 6.2-4.7s5.5 1.6 6.2 4.7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            <span data-en="ACCOUNT" data-ru="АККАУНТ">ACCOUNT</span>
+          </button>
+          <div class="profile-menu" id="profileMenu" aria-hidden="true">
+            <div class="profile-menu-head">
+              <img id="profileMenuAvatar" alt="" hidden>
+              <div><strong id="profileMenuUsername">@JVR_USER</strong><small>JVR ACCOUNT</small></div>
+            </div>
+            <a href="./settings.html" id="profileSettingsLink" data-en="ACCOUNT SETTINGS" data-ru="НАСТРОЙКИ АККАУНТА">ACCOUNT SETTINGS</a>
+            <button type="button" id="profileSignOut" data-en="SIGN OUT →" data-ru="ВЫЙТИ →">SIGN OUT →</button>
+          </div>
+        </div>
         <button class="lang" type="button" id="langToggle" aria-label="Switch language">RU / EN</button>
       </div>
     </div>
@@ -183,6 +210,16 @@
           </label>
           <p class="account-hint" data-en="Enter your JVR username and password here. Your password is verified by the JVR Telegram bot service; it is never posted to the Telegram channel." data-ru="Введите имя пользователя и пароль JVR здесь. Пароль проверяется сервисом Telegram-бота JVR и никогда не публикуется в Telegram-канале.">Enter your JVR username and password here. Your password is verified by the JVR Telegram bot service; it is never posted to the Telegram channel.</p>
           <button class="account-submit" type="submit" data-en="SIGN IN →" data-ru="ВОЙТИ →">SIGN IN →</button>
+        </form>
+
+        <form class="account-form" id="loginTwoFactorPanel" hidden>
+          <div class="account-field">
+            <span data-en="AUTHENTICATOR CODE" data-ru="КОД АУТЕНТИФИКАТОРА">AUTHENTICATOR CODE</span>
+            <input id="loginTwoFactorCode" name="code" type="text" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" autocomplete="one-time-code" required>
+          </div>
+          <p class="account-hint" data-en="Enter the current 6-digit code from your authenticator app." data-ru="Введите текущий шестизначный код из приложения-аутентификатора.">Enter the current 6-digit code from your authenticator app.</p>
+          <button class="account-submit" type="submit" data-en="VERIFY & SIGN IN →" data-ru="ПОДТВЕРДИТЬ И ВОЙТИ →">VERIFY & SIGN IN →</button>
+          <button class="account-tab" type="button" id="twoFactorBack" data-en="← BACK" data-ru="← НАЗАД">← BACK</button>
         </form>
 
         <form class="account-form" id="registerPanel" role="tabpanel" aria-labelledby="registerTab" hidden>
