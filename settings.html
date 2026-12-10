@@ -26,7 +26,7 @@
   <main class="settings-shell">
     <section class="page-heading">
       <div class="eyebrow" data-en="JVR IDENTITY / PERSONAL CONTROL" data-ru="JVR IDENTITY / ЛИЧНЫЕ НАСТРОЙКИ">JVR IDENTITY / PERSONAL CONTROL</div>
-      <h1 data-en="Account <em>settings.</em>" data-ru="Настройки <em>аккаунта.</em>">Account <em>settings.</em></h1>
+      <h1 data-en="Account settings." data-ru="Настройки аккаунта.">Account settings.</h1>
       <p data-en="Manage your public profile, credentials and account security." data-ru="Управляйте профилем, учётными данными и безопасностью аккаунта.">Manage your public profile, credentials and account security.</p>
     </section>
 
@@ -114,6 +114,7 @@
             <div class="setup-facts"><span>6 DIGITS</span><span>30 SECONDS</span><span>SHA-1</span></div>
             <a id="openAuthenticator" class="text-link" href="#" rel="nofollow" data-en="OPEN AUTHENTICATOR APP ↗" data-ru="ОТКРЫТЬ АУТЕНТИФИКАТОР ↗">OPEN AUTHENTICATOR APP ↗</a>
             <form id="enableTwoFactorForm" class="form-stack">
+              <label><span data-en="CURRENT PASSWORD" data-ru="ТЕКУЩИЙ ПАРОЛЬ">CURRENT PASSWORD</span><input id="twoFactorSetupPassword" type="password" maxlength="128" autocomplete="current-password" required></label>
               <label><span data-en="ENTER THE 6-DIGIT CODE" data-ru="ВВЕДИТЕ 6-ЗНАЧНЫЙ КОД">ENTER THE 6-DIGIT CODE</span><input id="enableTwoFactorCode" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" autocomplete="one-time-code" required></label>
               <button class="primary-button" type="submit" data-en="VERIFY & ENABLE 2FA →" data-ru="ПРОВЕРИТЬ И ВКЛЮЧИТЬ 2FA →">VERIFY & ENABLE 2FA →</button>
               <button id="cancelTwoFactorSetup" class="text-button" type="button" data-en="CANCEL SETUP" data-ru="ОТМЕНИТЬ ПОДКЛЮЧЕНИЕ">CANCEL SETUP</button>
