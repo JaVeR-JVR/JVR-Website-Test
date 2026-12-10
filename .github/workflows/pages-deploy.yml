@@ -1,0 +1,47 @@
+name: Deploy account test site to Cloudflare Pages
+
+on:
+  push:
+    branches: [feat/account-auth]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: jvr-website-test-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Prepare static site output
+        run: |
+          rm -rf .pages-output
+          mkdir -p .pages-output
+          cp index.html auth-config.js site.js account.js images.css _headers .pages-output/
+          cp -R images .pages-output/images
+
+      - name: Deploy to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: "188956b8a5bb322efa331a9a1e854095"
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::notice::Add the CLOUDFLARE_API_TOKEN repository secret to enable deployments."
+            exit 0
+          fi
+          npx --yes wrangler@4.172.1 pages deploy .pages-output \
+            --project-name=jvr-website-test-auth \
+            --branch=feat/account-auth \
+            --commit-dirty=false \
+            --commit-message="Deploy ${GITHUB_SHA}"
