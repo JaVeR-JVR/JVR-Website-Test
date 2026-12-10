@@ -55,6 +55,7 @@
     passwordMismatch: ["The passwords do not match.", "Пароли не совпадают."],
     tooManyAttempts: ["Too many attempts. Try again later.", "Слишком много попыток. Попробуйте позже."],
     invalidTwoFactorCode: ["The authenticator code is invalid or expired.", "Код аутентификатора неверный или устарел."],
+    enterTwoFactorCode: ["Enter the current 6-digit code from your authenticator app.", "Введите текущий 6-значный код из приложения-аутентификатора."],
     twoFactorNotConfigured: ["Two-factor authentication needs to be reconnected. Contact support.", "Двухфакторную защиту нужно подключить заново. Обратитесь в поддержку."],
     currentPasswordRequired: ["Enter your current password to confirm this change.", "Введите текущий пароль для подтверждения изменения."],
     passwordUnchanged: ["Choose a password different from your current one.", "Новый пароль должен отличаться от текущего."],
@@ -260,6 +261,7 @@
       account_blocked: "accountBlocked",
       too_many_attempts: "tooManyAttempts",
       invalid_two_factor_code: "invalidTwoFactorCode",
+      username_already_exists: "usernameTaken",
       login_challenge_expired: "invalidTwoFactorCode",
       two_factor_not_configured: "twoFactorNotConfigured",
       current_password_required: "currentPasswordRequired",
@@ -316,7 +318,7 @@
         pendingTwoFactorChallenge = payload.challengeToken;
         loginPanel.hidden = true;
         twoFactorLoginPanel.hidden = false;
-        message("invalidTwoFactorCode", "info");
+        message("enterTwoFactorCode", "info");
         twoFactorCode.focus();
         return;
       }
