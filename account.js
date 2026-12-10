@@ -316,6 +316,7 @@
       });
       if (payload.requiresTwoFactor) {
         pendingTwoFactorChallenge = payload.challengeToken;
+        document.getElementById("loginPassword").value = "";
         loginPanel.hidden = true;
         twoFactorLoginPanel.hidden = false;
         message("enterTwoFactorCode", "info");
