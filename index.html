@@ -20,6 +20,12 @@
     [data-i18n]{transition:opacity .12s} .hidden{display:none!important}
     @media(max-width:760px){.nav{gap:13px}.hero-panel{min-height:490px}.torii{right:1%;top:7%;width:39vw}.floating-tile{right:4%;bottom:29%}.section-head{display:block}.section-note{margin-top:19px;max-width:520px}.project-card{grid-template-columns:1fr}.project-visual{min-height:260px;border-right:0;border-bottom:1px solid #413633}.project-visual .project-wordmark .moai{font-size:77px}.project-info{min-height:320px}}
     @media(max-width:540px){.top-actions{gap:6px}.account-open{gap:5px;padding:7px 8px;font-size:8px}.lang{padding:7px 8px;font-size:8px}.wrap{width:calc(100% - 28px)}.topbar-inner{min-height:63px;gap:10px}.brand-mark{width:32px;height:32px}.brand-name{font-size:12px}.brand-sub{font-size:8px}.nav{display:none}.hero{padding-top:26px}.hero-head{margin-bottom:13px}.hero-identity{gap:10px}.index-social nav{gap:7px 10px}.index-social nav a{font-size:7px}.hero-code{font-size:8px}.hero-panel{min-height:515px}.hero-copy{padding:22px;padding-bottom:93px}.hero-title{font-size:clamp(61px,17vw,88px);margin:19px 0 21px}.hero-desc{font-size:14px}.hero-quote{font-size:11px;margin-top:20px}.hero-meta{left:14px;right:14px;bottom:13px;justify-content:start;font-size:8px}.chip{font-size:8px;padding:6px 7px}.torii{width:43vw;top:10%;right:-1%}.floating-tile{width:82px;top:35%;bottom:auto;right:16px;border-width:4px;background-size:20px 20px}.petal.one{right:21%;top:20%}.hero-under{font-size:8px;line-height:1.7}.ticker-inner{justify-content:flex-start;gap:24px;padding:0 14px;font-size:8px}.projects{padding:62px 0}.section-title{font-size:clamp(38px,12vw,54px)}.project-visual{min-height:235px}.project-visual .project-wordmark .moai{font-size:68px}.project-info{padding:23px;min-height:335px}.project-info h3{font-size:34px;margin-top:22px}.project-links{gap:6px}.button{padding:11px 12px;font-size:9px}.footer-main{display:block}.footer-credit{text-align:left;margin-top:17px}.footer-bottom{flex-direction:column}.social-list{gap:9px 15px}}
+
+    .account-signed-in[hidden]{display:none}
+    .account-identity{display:grid;gap:8px;padding:17px;border:1px solid #443834;background:#171313}
+    .account-identity strong{font-size:21px;letter-spacing:-.04em;color:#fff;overflow-wrap:anywhere}
+    .account-identity .account-hint{margin-top:0}
+    .account-signed-in{display:grid;gap:15px}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
   </style>
   <link rel="stylesheet" href="images.css?v=3">
@@ -158,57 +164,49 @@
         </div>
         <button class="account-close" type="button" id="accountClose" aria-label="Close account window">×</button>
       </div>
-      <p class="account-intro" id="accountIntro" data-en="One account for JVR projects. Sign in with your username and password, or create a new account." data-ru="Один аккаунт для проектов JVR. Войдите по имени пользователя и паролю или создайте новый аккаунт.">One account for JVR projects. Sign in with your username and password, or create a new account.</p>
+      <p class="account-intro" id="accountIntro" data-en="One account for JVR projects. Sign in or create an account using the secure JVR identity page." data-ru="Один аккаунт для проектов JVR. Войдите или зарегистрируйтесь на защищённой странице авторизации JVR.">One account for JVR projects. Sign in or create an account using the secure JVR identity page.</p>
 
-      <div class="account-tabs" role="tablist" aria-label="Account action">
-        <button class="account-tab" type="button" role="tab" id="loginTab" aria-selected="true" aria-controls="loginPanel" data-auth-tab="login" data-en="SIGN IN" data-ru="ВОЙТИ">SIGN IN</button>
-        <button class="account-tab" type="button" role="tab" id="registerTab" aria-selected="false" aria-controls="registerPanel" data-auth-tab="register" data-en="CREATE ACCOUNT" data-ru="РЕГИСТРАЦИЯ">CREATE ACCOUNT</button>
-      </div>
+      <div id="accountAuthFlow">
+        <div class="account-tabs" role="tablist" aria-label="Account action">
+          <button class="account-tab" type="button" role="tab" id="loginTab" aria-selected="true" aria-controls="loginPanel" data-auth-tab="login" data-en="SIGN IN" data-ru="ВОЙТИ">SIGN IN</button>
+          <button class="account-tab" type="button" role="tab" id="registerTab" aria-selected="false" aria-controls="registerPanel" data-auth-tab="register" data-en="CREATE ACCOUNT" data-ru="РЕГИСТРАЦИЯ">CREATE ACCOUNT</button>
+        </div>
 
-      <form class="account-form" id="loginPanel" role="tabpanel" aria-labelledby="loginTab">
-        <div class="account-field">
-          <label for="loginUsername" data-en="USERNAME" data-ru="ИМЯ ПОЛЬЗОВАТЕЛЯ">USERNAME</label>
-          <input id="loginUsername" name="username" type="text" autocomplete="username" minlength="3" maxlength="24" placeholder="jvr_user" required>
-        </div>
-        <div class="account-field">
-          <label for="loginPassword" data-en="PASSWORD" data-ru="ПАРОЛЬ">PASSWORD</label>
-          <input id="loginPassword" name="password" type="password" autocomplete="current-password" required>
-        </div>
+        <form class="account-form" id="loginPanel" role="tabpanel" aria-labelledby="loginTab">
+          <p class="account-hint" data-en="You will enter your username and password on the secure identity-provider page. The JVR website never receives your password." data-ru="Имя пользователя и пароль вводятся на защищённой странице провайдера. Сайт JVR не получает ваш пароль.">You will enter your username and password on the secure identity-provider page. The JVR website never receives your password.</p>
+          <button class="account-submit" type="submit" data-en="CONTINUE TO SIGN IN →" data-ru="ПРОДОЛЖИТЬ ВХОД →">CONTINUE TO SIGN IN →</button>
+        </form>
+
+        <form class="account-form" id="registerPanel" role="tabpanel" aria-labelledby="registerTab" hidden>
+          <p class="account-hint" data-en="Create a JVR account with a username and password. Registration happens on the secure identity-provider page." data-ru="Создайте JVR-аккаунт с именем пользователя и паролем. Регистрация проходит на защищённой странице провайдера.">Create a JVR account with a username and password. Registration happens on the secure identity-provider page.</p>
+          <button class="account-submit" type="submit" data-en="CREATE JVR ACCOUNT →" data-ru="СОЗДАТЬ JVR ACCOUNT →">CREATE JVR ACCOUNT →</button>
+        </form>
+
         <div class="account-options">
           <input id="rememberMe" name="rememberMe" type="checkbox">
           <label for="rememberMe">
             <span data-en="Remember me on this browser" data-ru="Запомнить меня в этом браузере">Remember me on this browser</span>
-            <small data-en="Keeps your session active. Your password is never saved in the browser." data-ru="Сохраняет активную сессию. Пароль не сохраняется в браузере.">Keeps your session active. Your password is never saved in the browser.</small>
+            <small data-en="Keeps your JVR session active for up to 30 days. Your password is never saved by JVR." data-ru="Сохраняет активную JVR-сессию до 30 дней. Пароль не сохраняется на стороне JVR.">Keeps your JVR session active for up to 30 days. Your password is never saved by JVR.</small>
           </label>
         </div>
-        <button class="account-submit" type="submit" data-en="SIGN IN →" data-ru="ВОЙТИ →">SIGN IN →</button>
-      </form>
+      </div>
 
-      <form class="account-form" id="registerPanel" role="tabpanel" aria-labelledby="registerTab" hidden>
-        <div class="account-field">
-          <label for="registerUsername" data-en="CHOOSE USERNAME" data-ru="ПРИДУМАЙТЕ ИМЯ ПОЛЬЗОВАТЕЛЯ">CHOOSE USERNAME</label>
-          <input id="registerUsername" name="username" type="text" autocomplete="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9][A-Za-z0-9._-]{1,22}[A-Za-z0-9]" placeholder="jvr_user" required>
-          <div class="account-hint" data-en="3–24 characters. Latin letters, numbers, dot, underscore or hyphen." data-ru="3–24 символа. Латиница, цифры, точка, нижнее подчёркивание или дефис.">3–24 characters. Latin letters, numbers, dot, underscore or hyphen.</div>
+      <div class="account-signed-in" id="accountSignedIn" hidden>
+        <div class="account-identity">
+          <span class="account-kicker" data-en="SIGNED IN AS" data-ru="ВЫ ВОШЛИ КАК">SIGNED IN AS</span>
+          <strong id="accountUsername">JVR_USER</strong>
+          <span id="accountSessionExpiry" class="account-hint"></span>
         </div>
-        <div class="account-field">
-          <label for="registerPassword" data-en="CREATE PASSWORD" data-ru="СОЗДАЙТЕ ПАРОЛЬ">CREATE PASSWORD</label>
-          <input id="registerPassword" name="new-password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required>
-          <div class="account-hint" data-en="Use at least 12 characters. A unique passphrase is recommended." data-ru="Не менее 12 символов. Рекомендуется уникальная парольная фраза.">Use at least 12 characters. A unique passphrase is recommended.</div>
-        </div>
-        <div class="account-field">
-          <label for="registerPasswordConfirm" data-en="CONFIRM PASSWORD" data-ru="ПОВТОРИТЕ ПАРОЛЬ">CONFIRM PASSWORD</label>
-          <input id="registerPasswordConfirm" name="new-password-confirm" type="password" autocomplete="new-password" minlength="12" maxlength="128" required>
-        </div>
-        <button class="account-submit" type="submit" data-en="CREATE JVR ACCOUNT →" data-ru="СОЗДАТЬ JVR ACCOUNT →">CREATE JVR ACCOUNT →</button>
-      </form>
+        <button class="account-submit" type="button" id="logoutButton" data-en="SIGN OUT →" data-ru="ВЫЙТИ →">SIGN OUT →</button>
+      </div>
 
-      <div class="account-feedback" id="accountFeedback" role="status" aria-live="polite" data-state="info" data-en="Preview only — account registration and sign-in are not connected to the backend yet." data-ru="Предпросмотр — регистрация и вход пока не подключены к backend.">Preview only — account registration and sign-in are not connected to the backend yet.</div>
+      <div class="account-feedback" id="accountFeedback" role="status" aria-live="polite" data-state="info" data-en="Connecting to the account service..." data-ru="Подключаемся к сервису аккаунтов...">Connecting to the account service...</div>
 
       <div class="account-security-note">
-        <strong data-en="EXTRA SECURITY / OPTIONAL 2FA" data-ru="ДОПОЛНИТЕЛЬНАЯ ЗАЩИТА / 2FA">EXTRA SECURITY / OPTIONAL 2FA</strong>
-        <span data-en="When enabled, a new sign-in will also require approval from a Telegram or Discord account linked in advance. A remembered active session will not ask for approval on every visit." data-ru="При включении новый вход также потребует подтверждения через заранее привязанный Telegram или Discord. Активная запомненная сессия не будет запрашивать подтверждение при каждом посещении.">When enabled, a new sign-in will also require approval from a Telegram or Discord account linked in advance. A remembered active session will not ask for approval on every visit.</span>
+        <strong data-en="ACCOUNT SECURITY" data-ru="БЕЗОПАСНОСТЬ АККАУНТА">ACCOUNT SECURITY</strong>
+        <span data-en="Passwords are handled by the identity provider. JVR stores only a session token hash on the server. Additional two-factor verification will be added in a later phase." data-ru="Пароль обрабатывает провайдер авторизации. JVR хранит на сервере только хеш токена сессии. Двухфакторная проверка будет добавлена на следующем этапе.">Passwords are handled by the identity provider. JVR stores only a session token hash on the server. Additional two-factor verification will be added in a later phase.</span>
       </div>
-      <div class="account-preview-label"><span>JVR_PROD / ACCOUNT SYSTEM</span><span data-en="TEST INTERFACE" data-ru="ТЕСТОВЫЙ ИНТЕРФЕЙС">TEST INTERFACE</span></div>
+      <div class="account-preview-label"><span>JVR_PROD / ACCOUNT SYSTEM</span><span data-en="TEST ACCOUNT" data-ru="ТЕСТОВЫЙ АККАУНТ">TEST ACCOUNT</span></div>
     </div>
   </section>
 
@@ -216,7 +214,7 @@
     <div class="wrap">
       <div class="footer-main">
         <div><div class="footer-name">JaVeR<span>.</span> / JVR</div><p class="footer-desc" data-en="An independent project index by JVR_Prod. Small experiments, odd ideas and the occasional attempt to make the internet look a little less like a spreadsheet." data-ru="Каталог независимых проектов от JVR_Prod. Небольшие эксперименты, странные идеи и периодические попытки сделать интернет чуть менее похожим на таблицу Excel.">An independent project index by JVR_Prod. Small experiments, odd ideas and the occasional attempt to make the internet look a little less like a spreadsheet.</p></div>
-        <div class="footer-credit">MADE BY / <strong>JVR_PROD</strong><br>STATIC BY DESIGN<br>HOSTED ON GITHUB PAGES</div>
+        <div class="footer-credit">MADE BY / <strong>JVR_PROD</strong><br>STATIC BY DESIGN<br>TEST DEPLOYMENT / CLOUDFLARE PAGES</div>
       </div>
       <div class="footer-social"><div class="footer-social-label" data-en="SOCIAL / CONTACT" data-ru="СОЦСЕТИ / КОНТАКТЫ">SOCIAL / CONTACT</div><nav class="social-list" aria-label="Social profiles"><a href="https://www.instagram.com/javer_ph" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a><a href="https://t.me/JaVeR_JVR" target="_blank" rel="noopener noreferrer">TELEGRAM ↗</a><a href="https://www.behance.net/javer_jvr" target="_blank" rel="noopener noreferrer">BEHANCE ↗</a><a href="https://x.com/JaVeR_JVR" target="_blank" rel="noopener noreferrer">X / @JAVER_JVR ↗</a><a href="https://x.com/JaVeR_Prod" target="_blank" rel="noopener noreferrer">X / @JAVER_PROD ↗</a></nav></div>
       <div class="footer-bottom"><span>© <span id="year">2026</span> JVR_PROD / INDEPENDENT WORK</span><div class="footer-links"><a href="https://github.com/JaVeR-JVR" target="_blank" rel="noopener noreferrer">GITHUB ↗</a><a href="#top" data-en="BACK TO TOP ↑" data-ru="НАВЕРХ ↑">BACK TO TOP ↑</a></div></div>
@@ -246,106 +244,9 @@
       document.getElementById('year').textContent=new Date().getFullYear();
     })();
   </script>
-  <script>
-    (function(){
-      const modal = document.getElementById('accountModal');
-      const openButton = document.getElementById('accountOpen');
-      const closeButton = document.getElementById('accountClose');
-      const feedback = document.getElementById('accountFeedback');
-      const loginForm = document.getElementById('loginPanel');
-      const registerForm = document.getElementById('registerPanel');
-      const tabs = Array.from(document.querySelectorAll('[data-auth-tab]'));
-      let previousFocus = null;
-
-      function currentLanguage(){
-        return document.documentElement.lang === 'ru' ? 'ru' : 'en';
-      }
-
-      function message(en, ru, state){
-        feedback.textContent = currentLanguage() === 'ru' ? ru : en;
-        feedback.dataset.state = state || 'info';
-      }
-
-      function openModal(){
-        previousFocus = document.activeElement;
-        modal.hidden = false;
-        modal.setAttribute('aria-hidden','false');
-        document.body.style.overflow = 'hidden';
-        window.setTimeout(()=>document.getElementById('loginUsername').focus(),0);
-      }
-
-      function closeModal(){
-        modal.hidden = true;
-        modal.setAttribute('aria-hidden','true');
-        document.body.style.overflow = '';
-        if(previousFocus && typeof previousFocus.focus === 'function') previousFocus.focus();
-      }
-
-      function setTab(name){
-        const login = name === 'login';
-        loginForm.hidden = !login;
-        registerForm.hidden = login;
-        tabs.forEach(tab=>tab.setAttribute('aria-selected',String(tab.dataset.authTab === name)));
-        message(
-          'Preview only — account registration and sign-in are not connected to the backend yet.',
-          'Предпросмотр — регистрация и вход пока не подключены к backend.',
-          'info'
-        );
-        window.setTimeout(()=>{
-          const target = login ? document.getElementById('loginUsername') : document.getElementById('registerUsername');
-          target.focus();
-        },0);
-      }
-
-      openButton.addEventListener('click',openModal);
-      closeButton.addEventListener('click',closeModal);
-      modal.querySelector('[data-account-close]').addEventListener('click',closeModal);
-      tabs.forEach(tab=>tab.addEventListener('click',()=>setTab(tab.dataset.authTab)));
-      document.addEventListener('keydown',event=>{
-        if(modal.hidden) return;
-        if(event.key === 'Escape') closeModal();
-        if(event.key === 'Tab'){
-          const focusable = Array.from(modal.querySelectorAll('button:not([disabled]),input:not([disabled]),[href]'))
-            .filter(element=>!element.closest('[hidden]'));
-          if(!focusable.length) return;
-          const first = focusable[0];
-          const last = focusable[focusable.length-1];
-          if(event.shiftKey && document.activeElement === first){
-            event.preventDefault(); last.focus();
-          }else if(!event.shiftKey && document.activeElement === last){
-            event.preventDefault(); first.focus();
-          }
-        }
-      });
-
-      loginForm.addEventListener('submit',event=>{
-        event.preventDefault();
-        message(
-          'The account API is not connected yet. No credentials were sent or stored. This form is currently a UI preview.',
-          'API аккаунтов пока не подключён. Данные не отправлялись и не сохранялись. Сейчас это только предпросмотр интерфейса.',
-          'info'
-        );
-        document.getElementById('loginPassword').value = '';
-      });
-
-      registerForm.addEventListener('submit',event=>{
-        event.preventDefault();
-        const password = document.getElementById('registerPassword');
-        const confirmation = document.getElementById('registerPasswordConfirm');
-        if(password.value !== confirmation.value){
-          message('The passwords do not match.','Пароли не совпадают.','error');
-          confirmation.focus();
-          return;
-        }
-        message(
-          'The account API is not connected yet. No account was created and no credentials were sent or stored.',
-          'API аккаунтов пока не подключён. Аккаунт не создан, данные не отправлялись и не сохранялись.',
-          'info'
-        );
-        password.value = '';
-        confirmation.value = '';
-      });
-    })();
-  </script>
+  <script src="auth-config.js" defer></script>
+  <script src="https://cdn.auth0.com/js/auth0-spa-js/2.31/auth0-spa-js.production.js" defer></script>
+  <script src="site.js" defer></script>
+  <script src="account.js" defer></script>
 </body>
 </html>

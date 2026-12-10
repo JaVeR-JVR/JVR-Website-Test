@@ -1,0 +1,32 @@
+name: Test website account scripts
+
+on:
+  push:
+    branches: [feat/account-auth]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check JavaScript syntax
+        run: |
+          node --check auth-config.js
+          node --check site.js
+          node --check account.js
+      - name: Ensure account UI does not collect passwords on the JVR page
+        run: |
+          if grep -Eq 'type=["\x27]password["\x27]|name=["\x27]password["\x27]' index.html; then
+            echo "Password inputs must remain on the hosted identity-provider page."
+            exit 1
+          fi
