@@ -26,6 +26,7 @@
     passwordMismatch: ["The new passwords do not match.", "Новые пароли не совпадают."],
     passwordChanged: ["Password updated. Other sessions have been signed out.", "Пароль изменён. Остальные активные сессии завершены."],
     profileSaved: ["Profile updated.", "Профиль обновлён."],
+    usernameTaken: ["That username is already in use.", "Это имя пользователя уже занято."],
     avatarSaved: ["Avatar updated.", "Аватар обновлён."],
     avatarInvalid: ["Choose a PNG, JPEG or WebP image up to 512 KB.", "Выберите PNG, JPEG или WebP до 512 КБ."],
     twoFactorSetup: ["Scan or manually enter the secret in your authenticator app, then enter its current 6-digit code.", "Добавьте секрет в приложение-аутентификатор вручную, затем введите текущий 6-значный код."],
@@ -121,6 +122,10 @@
     $("twoFactorOff").hidden = Boolean(user.twoFactorEnabled);
     $("twoFactorOn").hidden = !user.twoFactorEnabled;
     $("twoFactorSetup").hidden = true;
+    if (user.twoFactorEnabled) {
+      $("totpSecret").textContent = "";
+      $("openAuthenticator").removeAttribute("href");
+    }
     contentNode.hidden = false;
   }
 
@@ -135,6 +140,9 @@
   function mapError(error) {
     switch (error.message) {
       case "invalid_credentials": return "invalidCredentials";
+      case "username_already_exists": return "usernameTaken";
+      case "invalid_username": return "invalidUsername";
+      case "weak_password": return "passwordWeak";
       case "invalid_username": return "invalidUsername";
       case "username_already_exists": return "usernameTaken";
       case "weak_password": return "passwordWeak";
@@ -388,9 +396,11 @@
   $("startTwoFactor").addEventListener("click", startTwoFactorSetup);
   $("enableTwoFactorForm").addEventListener("submit", enableTwoFactor);
   $("disableTwoFactorForm").addEventListener("submit", disableTwoFactor);
-  $("cancelTwoFactorSetup").addEventListener("click", async () => {
+  $("cancelTwoFactorSetup").addEventListener("click", () => {
     $("twoFactorSetup").hidden = true;
     $("twoFactorOff").hidden = false;
+    $("totpSecret").textContent = "";
+    $("openAuthenticator").removeAttribute("href");
     $("enableTwoFactorForm").reset();
     setStatus("loaded", "info");
   });
