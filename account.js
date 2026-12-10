@@ -7,6 +7,16 @@
   const EXPIRY_KEY = "jvr.telegram.expiry";
   const modal = document.getElementById("accountModal");
   const openButton = document.getElementById("accountOpen");
+  const accountAvatar = document.getElementById("accountAvatar");
+  const accountIcon = document.getElementById("accountIcon");
+  const profileMenuWrap = document.getElementById("accountMenuWrap");
+  const profileMenu = document.getElementById("profileMenu");
+  const profileMenuAvatar = document.getElementById("profileMenuAvatar");
+  const profileMenuUsername = document.getElementById("profileMenuUsername");
+  const profileSignOut = document.getElementById("profileSignOut");
+  const twoFactorLoginPanel = document.getElementById("loginTwoFactorPanel");
+  const twoFactorCode = document.getElementById("loginTwoFactorCode");
+  const twoFactorBack = document.getElementById("twoFactorBack");
   const closeButton = document.getElementById("accountClose");
   const feedback = document.getElementById("accountFeedback");
   const loginPanel = document.getElementById("loginPanel");
@@ -20,6 +30,7 @@
   const tabs = Array.from(document.querySelectorAll("[data-auth-tab]"));
   let previousFocus = null;
   let currentSession = null;
+  let pendingTwoFactorChallenge = "";
   let busy = false;
 
   function language() {
@@ -42,7 +53,14 @@
     signOutButton: ["SIGN OUT →", "ВЫЙТИ →"],
     until: ["Session expires", "Сессия истекает"],
     passwordMismatch: ["The passwords do not match.", "Пароли не совпадают."],
-    tooManyAttempts: ["Too many attempts. Try again later.", "Слишком много попыток. Попробуйте позже."]
+    tooManyAttempts: ["Too many attempts. Try again later.", "Слишком много попыток. Попробуйте позже."],
+    invalidTwoFactorCode: ["The authenticator code is invalid or expired.", "Код аутентификатора неверный или устарел."],
+    twoFactorNotConfigured: ["Two-factor authentication needs to be reconnected. Contact support.", "Двухфакторную защиту нужно подключить заново. Обратитесь в поддержку."],
+    currentPasswordRequired: ["Enter your current password to confirm this change.", "Введите текущий пароль для подтверждения изменения."],
+    passwordUnchanged: ["Choose a password different from your current one.", "Новый пароль должен отличаться от текущего."],
+    passwordChanged: ["Password updated. Other sessions were signed out.", "Пароль изменён. Остальные активные сессии завершены."],
+    profileSaved: ["Profile updated.", "Профиль обновлён."],
+    avatarSaved: ["Avatar updated.", "Аватар обновлён."]
   };
 
   function message(key, state) {
@@ -58,7 +76,7 @@
 
   function setBusy(value) {
     busy = value;
-    document.querySelectorAll("#loginPanel button, #registerPanel button, #logoutButton").forEach((button) => {
+    document.querySelectorAll("#loginPanel button, #loginTwoFactorPanel button, #registerPanel button, #logoutButton").forEach((button) => {
       button.disabled = value;
     });
     logoutButton.textContent = value ? "…" : copy.signOutButton[language() === "ru" ? 1 : 0];
@@ -127,14 +145,61 @@
     return data;
   }
 
+  function hideProfileMenu() {
+    profileMenu.classList.remove("open");
+    profileMenu.setAttribute("aria-hidden", "true");
+    openButton.setAttribute("aria-expanded", "false");
+  }
+
+  function showProfileMenu() {
+    profileMenu.classList.add("open");
+    profileMenu.setAttribute("aria-hidden", "false");
+    openButton.setAttribute("aria-expanded", "true");
+  }
+
+  function toggleProfileMenu() {
+    if (profileMenu.classList.contains("open")) hideProfileMenu();
+    else showProfileMenu();
+  }
+
+  function handleAccountButtonClick() {
+    if (currentSession?.user) {
+      toggleProfileMenu();
+      return;
+    }
+    openModal();
+  }
+
   function updateAccountButton(user) {
     const label = openButton.querySelector("span");
     if (user) {
       label.textContent = "@" + user.username;
       openButton.setAttribute("aria-label", "JVR account: " + user.username);
+      profileMenuUsername.textContent = "@" + user.username;
+      const avatarData = user.avatarData || "";
+      if (avatarData) {
+        accountAvatar.src = avatarData;
+        accountAvatar.hidden = false;
+        accountIcon.hidden = true;
+        profileMenuAvatar.src = avatarData;
+        profileMenuAvatar.hidden = false;
+      } else {
+        accountAvatar.hidden = true;
+        accountAvatar.removeAttribute("src");
+        accountIcon.hidden = false;
+        profileMenuAvatar.hidden = true;
+        profileMenuAvatar.removeAttribute("src");
+      }
     } else {
+      hideProfileMenu();
       label.textContent = language() === "ru" ? "АККАУНТ" : "ACCOUNT";
       openButton.setAttribute("aria-label", language() === "ru" ? "Открыть аккаунт JVR" : "Open JVR account");
+      profileMenuUsername.textContent = "JVR_USER";
+      accountAvatar.hidden = true;
+      accountAvatar.removeAttribute("src");
+      accountIcon.hidden = false;
+      profileMenuAvatar.hidden = true;
+      profileMenuAvatar.removeAttribute("src");
     }
   }
 
@@ -161,6 +226,8 @@
 
   function setTab(name) {
     const login = name === "login";
+    pendingTwoFactorChallenge = "";
+    twoFactorLoginPanel.hidden = true;
     loginPanel.hidden = !login;
     registerPanel.hidden = login;
     tabs.forEach((tab) => tab.setAttribute("aria-selected", String(tab.dataset.authTab === name)));
@@ -191,10 +258,31 @@
       invalid_username: "invalidUsername",
       weak_password: "weakPassword",
       account_blocked: "accountBlocked",
-      too_many_attempts: "tooManyAttempts"
+      too_many_attempts: "tooManyAttempts",
+      invalid_two_factor_code: "invalidTwoFactorCode",
+      login_challenge_expired: "invalidTwoFactorCode",
+      two_factor_not_configured: "twoFactorNotConfigured",
+      current_password_required: "currentPasswordRequired",
+      password_unchanged: "passwordUnchanged"
     };
     const key = map[error.message] || fallbackKey || "serviceUnavailable";
     message(key, "error");
+  }
+
+  function completeAuthentication(payload) {
+    if (!payload.sessionToken || !payload.user || !payload.expiresAt) {
+      throw new Error("invalid_session_response");
+    }
+    saveSession(payload);
+    loginPanel.reset();
+    registerPanel.reset();
+    twoFactorLoginPanel.reset();
+    pendingTwoFactorChallenge = "";
+    renderSession(payload.user, payload.expiresAt);
+    hideProfileMenu();
+    message("signedIn", "success");
+    closeModal();
+    window.location.assign("./#top");
   }
 
   async function submitAuth(mode) {
@@ -224,14 +312,37 @@
         method: "POST",
         body: JSON.stringify({ username, password, rememberMe: rememberMe.checked })
       });
-      if (!payload.sessionToken || !payload.user || !payload.expiresAt) {
-        throw new Error("invalid_session_response");
+      if (payload.requiresTwoFactor) {
+        pendingTwoFactorChallenge = payload.challengeToken;
+        loginPanel.hidden = true;
+        twoFactorLoginPanel.hidden = false;
+        message("invalidTwoFactorCode", "info");
+        twoFactorCode.focus();
+        return;
       }
-      saveSession(payload);
-      loginPanel.reset();
-      registerPanel.reset();
-      renderSession(payload.user, payload.expiresAt);
-      message("signedIn", "success");
+      completeAuthentication(payload);
+    } catch (error) {
+      showRequestError(error, "serviceUnavailable");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function submitTwoFactorLogin(event) {
+    event.preventDefault();
+    if (busy || !pendingTwoFactorChallenge) return;
+    const code = twoFactorCode.value.trim();
+    if (!/^[0-9]{6}$/.test(code)) {
+      message("invalidTwoFactorCode", "error");
+      return;
+    }
+    setBusy(true);
+    try {
+      const payload = await api("/auth/login/2fa", {
+        method: "POST",
+        body: JSON.stringify({ challengeToken: pendingTwoFactorChallenge, code })
+      });
+      completeAuthentication(payload);
     } catch (error) {
       showRequestError(error, "serviceUnavailable");
     } finally {
@@ -292,7 +403,22 @@
     message(failed ? "serviceUnavailable" : "signedOut", failed ? "error" : "success");
   }
 
-  openButton.addEventListener("click", openModal);
+  openButton.addEventListener("click", handleAccountButtonClick);
+  profileSignOut.addEventListener("click", () => {
+    hideProfileMenu();
+    signOut();
+  });
+  document.addEventListener("click", (event) => {
+    if (!profileMenuWrap.contains(event.target)) hideProfileMenu();
+  });
+  twoFactorLoginPanel.addEventListener("submit", submitTwoFactorLogin);
+  twoFactorBack.addEventListener("click", () => {
+    pendingTwoFactorChallenge = "";
+    twoFactorLoginPanel.hidden = true;
+    loginPanel.hidden = false;
+    twoFactorLoginPanel.reset();
+    message("connecting", "info");
+  });
   closeButton.addEventListener("click", closeModal);
   modal.querySelector("[data-account-close]").addEventListener("click", closeModal);
   tabs.forEach((tab) => tab.addEventListener("click", () => setTab(tab.dataset.authTab)));
@@ -307,8 +433,12 @@
   logoutButton.addEventListener("click", signOut);
 
   document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      hideProfileMenu();
+      if (!modal.hidden) closeModal();
+      return;
+    }
     if (modal.hidden) return;
-    if (event.key === "Escape") closeModal();
     if (event.key === "Tab") {
       const focusable = Array.from(modal.querySelectorAll("button:not([disabled]),input:not([disabled]),[href]"))
         .filter((element) => !element.closest("[hidden]"));
