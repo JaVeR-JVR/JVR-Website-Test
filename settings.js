@@ -279,13 +279,23 @@
 
   async function startTwoFactorSetup() {
     if (busy) return;
+    const currentPassword = $("twoFactorSetupPassword").value;
+    if (!currentPassword) {
+      setStatus("invalidCredentials", "error");
+      $("twoFactorSetupPassword").focus();
+      return;
+    }
     setBusy(true);
     try {
-      const data = await api("/auth/2fa/setup", { method: "POST", body: "{}" });
+      const data = await api("/auth/2fa/setup", {
+        method: "POST",
+        body: JSON.stringify({ currentPassword })
+      });
       $("totpSecret").textContent = data.secret;
       $("openAuthenticator").href = data.otpauthUrl;
       $("twoFactorSetup").hidden = false;
       $("twoFactorOff").hidden = true;
+      $("twoFactorSetupPassword").value = "";
       setStatus("twoFactorSetup", "info");
       $("enableTwoFactorCode").focus();
     } catch (error) {
