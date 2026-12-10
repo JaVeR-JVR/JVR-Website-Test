@@ -2,7 +2,7 @@ name: Test website account scripts
 
 on:
   push:
-    branches: [feat/account-auth]
+    branches: [feat/telegram-native-account-auth]
   pull_request:
     branches: [main]
 
@@ -21,12 +21,15 @@ jobs:
           node-version: "22"
       - name: Check JavaScript syntax
         run: |
-          node --check auth-config.js
+          node --check account-config.js
           node --check site.js
           node --check account.js
-      - name: Ensure account UI does not collect passwords on the JVR page
+      - name: Verify on-site username and password forms
         run: |
-          if grep -Eq 'type=["\x27]password["\x27]|name=["\x27]password["\x27]' index.html; then
-            echo "Password inputs must remain on the hosted identity-provider page."
+          grep -q 'id="loginPassword"' index.html
+          grep -q 'id="registerPassword"' index.html
+          grep -q 'id="registerPasswordConfirm"' index.html
+          if grep -Eiq 'auth0|loginWithRedirect|handleRedirectCallback|cdn.auth0.com' index.html account.js account-config.js; then
+            echo "The website must not depend on Auth0 or an external identity-provider redirect."
             exit 1
           fi
