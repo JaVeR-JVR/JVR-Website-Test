@@ -2,7 +2,7 @@
   "use strict";
 
   const config = window.JVR_ACCOUNT_CONFIG || {};
-  const API_BASE = String(config.apiBaseUrl || "").replace(/\\/+$/, "");
+  const API_BASE = String(config.apiBaseUrl || "").trim().replace(/\/+$/, "");
   const STORAGE_KEY = "jvr.auth.session";
   const EXPIRY_KEY = "jvr.auth.expiry";
   const modal = document.getElementById("accountModal");
