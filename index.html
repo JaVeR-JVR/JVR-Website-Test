@@ -173,12 +173,33 @@
         </div>
 
         <form class="account-form" id="loginPanel" role="tabpanel" aria-labelledby="loginTab">
-          <p class="account-hint" data-en="You will enter your username and password on the secure identity-provider page. The JVR website never receives your password." data-ru="Имя пользователя и пароль вводятся на защищённой странице провайдера. Сайт JVR не получает ваш пароль.">You will enter your username and password on the secure identity-provider page. The JVR website never receives your password.</p>
-          <button class="account-submit" type="submit" data-en="CONTINUE TO SIGN IN →" data-ru="ПРОДОЛЖИТЬ ВХОД →">CONTINUE TO SIGN IN →</button>
+          <label class="account-field" for="loginUsername">
+            <span data-en="USERNAME" data-ru="ИМЯ ПОЛЬЗОВАТЕЛЯ">USERNAME</span>
+            <input id="loginUsername" name="username" type="text" autocomplete="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9+._@-]{3,24}" required>
+          </label>
+          <label class="account-field" for="loginPassword">
+            <span data-en="PASSWORD" data-ru="ПАРОЛЬ">PASSWORD</span>
+            <input id="loginPassword" name="password" type="password" autocomplete="current-password" minlength="12" maxlength="128" required>
+          </label>
+          <p class="account-hint" data-en="Enter your JVR username and password here. Your password is verified by the JVR Telegram bot service; it is never posted to the Telegram channel." data-ru="Введите имя пользователя и пароль JVR здесь. Пароль проверяется сервисом Telegram-бота JVR и никогда не публикуется в Telegram-канале.">Enter your JVR username and password here. Your password is verified by the JVR Telegram bot service; it is never posted to the Telegram channel.</p>
+          <button class="account-submit" type="submit" data-en="SIGN IN →" data-ru="ВОЙТИ →">SIGN IN →</button>
         </form>
 
         <form class="account-form" id="registerPanel" role="tabpanel" aria-labelledby="registerTab" hidden>
-          <p class="account-hint" data-en="Create a JVR account with a username and password. Registration happens on the secure identity-provider page." data-ru="Создайте JVR-аккаунт с именем пользователя и паролем. Регистрация проходит на защищённой странице провайдера.">Create a JVR account with a username and password. Registration happens on the secure identity-provider page.</p>
+          <label class="account-field" for="registerUsername">
+            <span data-en="USERNAME" data-ru="ИМЯ ПОЛЬЗОВАТЕЛЯ">USERNAME</span>
+            <input id="registerUsername" name="username" type="text" autocomplete="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9+._@-]{3,24}" required>
+            <small class="account-hint" data-en="3–24 characters: Latin letters, numbers, + . _ - @" data-ru="3–24 символа: латинские буквы, цифры и + . _ - @">3–24 characters: Latin letters, numbers, + . _ - @</small>
+          </label>
+          <label class="account-field" for="registerPassword">
+            <span data-en="PASSWORD" data-ru="ПАРОЛЬ">PASSWORD</span>
+            <input id="registerPassword" name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required>
+            <small class="account-hint" data-en="At least 12 characters. Do not reuse a password from another service." data-ru="Не менее 12 символов. Не используйте пароль от другого сервиса.">At least 12 characters. Do not reuse a password from another service.</small>
+          </label>
+          <label class="account-field" for="registerPasswordConfirm">
+            <span data-en="CONFIRM PASSWORD" data-ru="ПОВТОРИТЕ ПАРОЛЬ">CONFIRM PASSWORD</span>
+            <input id="registerPasswordConfirm" name="passwordConfirm" type="password" autocomplete="new-password" minlength="12" maxlength="128" required>
+          </label>
           <button class="account-submit" type="submit" data-en="CREATE JVR ACCOUNT →" data-ru="СОЗДАТЬ JVR ACCOUNT →">CREATE JVR ACCOUNT →</button>
         </form>
 
@@ -186,7 +207,7 @@
           <input id="rememberMe" name="rememberMe" type="checkbox">
           <label for="rememberMe">
             <span data-en="Remember me on this browser" data-ru="Запомнить меня в этом браузере">Remember me on this browser</span>
-            <small data-en="Keeps your JVR session active for up to 30 days. Your password is never saved by JVR." data-ru="Сохраняет активную JVR-сессию до 30 дней. Пароль не сохраняется на стороне JVR.">Keeps your JVR session active for up to 30 days. Your password is never saved by JVR.</small>
+            <small data-en="Keeps your JVR session active for up to 30 days. Only the session token is saved in this browser." data-ru="Сохраняет активную JVR-сессию до 30 дней. В браузере хранится только токен сессии.">Keeps your JVR session active for up to 30 days. Only the session token is saved in this browser.</small>
           </label>
         </div>
       </div>
@@ -204,7 +225,7 @@
 
       <div class="account-security-note">
         <strong data-en="ACCOUNT SECURITY" data-ru="БЕЗОПАСНОСТЬ АККАУНТА">ACCOUNT SECURITY</strong>
-        <span data-en="Passwords are handled by the identity provider. JVR stores only a session token hash on the server. Additional two-factor verification will be added in a later phase." data-ru="Пароль обрабатывает провайдер авторизации. JVR хранит на сервере только хеш токена сессии. Двухфакторная проверка будет добавлена на следующем этапе.">Passwords are handled by the identity provider. JVR stores only a session token hash on the server. Additional two-factor verification will be added in a later phase.</span>
+        <span data-en="Account records are kept by the JVR Telegram bot service. The private channel receives account event notices only; passwords and password hashes are never sent to Telegram. Two-factor verification will be added later." data-ru="Записи аккаунтов хранит сервис Telegram-бота JVR. В закрытый канал поступают только уведомления о событиях аккаунта; пароли и их хэши в Telegram не отправляются. Двухфакторная проверка будет добавлена позже.">Account records are kept by the JVR Telegram bot service. The private channel receives account event notices only; passwords and password hashes are never sent to Telegram. Two-factor verification will be added later.</span>
       </div>
       <div class="account-preview-label"><span>JVR_PROD / ACCOUNT SYSTEM</span><span data-en="TEST ACCOUNT" data-ru="ТЕСТОВЫЙ АККАУНТ">TEST ACCOUNT</span></div>
     </div>
@@ -244,8 +265,7 @@
       document.getElementById('year').textContent=new Date().getFullYear();
     })();
   </script>
-  <script src="auth-config.js" defer></script>
-  <script src="https://cdn.auth0.com/js/auth0-spa-js/2.31/auth0-spa-js.production.js" defer></script>
+  <script src="account-config.js" defer></script>
   <script src="site.js" defer></script>
   <script src="account.js" defer></script>
 </body>

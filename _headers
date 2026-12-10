@@ -3,4 +3,4 @@
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self' https://*.auth0.com; script-src 'self' https://cdn.auth0.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.auth0.com https://jvr-platform-api-dev.javer-jvr-platform.workers.dev; frame-src https://*.auth0.com
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https:; 
