@@ -390,6 +390,22 @@
     }
   }
 
+  async function copyTotpSecret() {
+    const secret = $("totpSecret").textContent.trim();
+    if (!secret || secret.includes("••")) return;
+    try {
+      await navigator.clipboard.writeText(secret);
+      showResult("Authenticator secret copied. Keep it private.", "Секрет аутентификатора скопирован. Не передавайте его другим.", "success");
+    } catch (_) {
+      const range = document.createRange();
+      range.selectNodeContents($("totpSecret"));
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      showResult("Select and copy the highlighted secret.", "Выделите и скопируйте выделенный секрет.", "info");
+    }
+  }
+
   $("usernameForm").addEventListener("submit", submitUsername);
   $("passwordForm").addEventListener("submit", submitPassword);
   $("avatarForm").addEventListener("submit", submitAvatar);
@@ -405,6 +421,7 @@
     setStatus("loaded", "info");
   });
   $("copyIndividualId").addEventListener("click", copyIndividualId);
+  $("copyTotpSecret").addEventListener("click", copyTotpSecret);
   $("signOut").addEventListener("click", signOut);
   $("languageToggle").addEventListener("click", () => applyLanguage(language === "en" ? "ru" : "en"));
 
