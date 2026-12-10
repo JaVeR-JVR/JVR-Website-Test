@@ -1,0 +1,395 @@
+(() => {
+  "use strict";
+
+  const config = window.JVR_ACCOUNT_CONFIG || {};
+  const API_BASE = String(config.apiBaseUrl || "").trim().replace(/\/+$/, "");
+  const SESSION_KEY = "jvr.telegram.session";
+  const EXPIRY_KEY = "jvr.telegram.expiry";
+  const $ = (id) => document.getElementById(id);
+  const statusNode = $("pageStatus");
+  const contentNode = $("settingsContent");
+  let sessionToken = "";
+  let profile = null;
+  let language = "en";
+  let busy = false;
+
+  const messages = {
+    loading: ["Loading your account…", "Загружаем ваш аккаунт…"],
+    loaded: ["Account settings are ready.", "Настройки аккаунта загружены."],
+    signedOut: ["You are signed out. Open the homepage and sign in first.", "Вы вышли из аккаунта. Сначала войдите на главной странице."],
+    sessionExpired: ["Your session has expired. Sign in again from the homepage.", "Сессия истекла. Войдите снова на главной странице."],
+    serviceUnavailable: ["The JVR account service is temporarily unavailable.", "Сервис аккаунтов JVR временно недоступен."],
+    invalidCredentials: ["The current password is incorrect.", "Текущий пароль неверный."],
+    invalidUsername: ["Username must be 3–24 Latin letters, numbers, + . _ - or @.", "Имя пользователя: 3–24 символа, латиница, цифры и + . _ - @."],
+    usernameTaken: ["That username is already in use.", "Это имя пользователя уже занято."],
+    passwordWeak: ["Use a new password containing at least 12 characters.", "Новый пароль должен содержать не менее 12 символов."],
+    passwordMismatch: ["The new passwords do not match.", "Новые пароли не совпадают."],
+    passwordChanged: ["Password updated. Other sessions have been signed out.", "Пароль изменён. Остальные активные сессии завершены."],
+    profileSaved: ["Profile updated.", "Профиль обновлён."],
+    avatarSaved: ["Avatar updated.", "Аватар обновлён."],
+    avatarInvalid: ["Choose a PNG, JPEG or WebP image up to 512 KB.", "Выберите PNG, JPEG или WebP до 512 КБ."],
+    twoFactorSetup: ["Scan or manually enter the secret in your authenticator app, then enter its current 6-digit code.", "Добавьте секрет в приложение-аутентификатор вручную, затем введите текущий 6-значный код."],
+    twoFactorEnabled: ["Two-factor authentication is enabled.", "Двухфакторная защита включена."],
+    twoFactorDisabled: ["Two-factor authentication is disabled.", "Двухфакторная защита отключена."],
+    twoFactorCodeInvalid: ["The authenticator code is invalid or expired.", "Код аутентификатора неверный или устарел."],
+    copySuccess: ["Individual ID copied.", "Индивидуальный ID скопирован."]
+  };
+
+  function setStatus(key, state = "info") {
+    const text = messages[key] || [key, key];
+    statusNode.textContent = text[language === "ru" ? 1 : 0];
+    statusNode.dataset.state = state;
+  }
+
+  function showResult(en, ru, state = "success") {
+    statusNode.textContent = language === "ru" ? ru : en;
+    statusNode.dataset.state = state;
+  }
+
+  function readStorage(storage, key) {
+    try { return storage.getItem(key); } catch (_) { return null; }
+  }
+
+  function removeStorage(storage, key) {
+    try { storage.removeItem(key); } catch (_) {}
+  }
+
+  function clearSession() {
+    removeStorage(localStorage, SESSION_KEY);
+    removeStorage(localStorage, EXPIRY_KEY);
+    removeStorage(sessionStorage, SESSION_KEY);
+    removeStorage(sessionStorage, EXPIRY_KEY);
+    sessionToken = "";
+  }
+
+  function sessionFromStorage() {
+    const localToken = readStorage(localStorage, SESSION_KEY);
+    if (localToken) {
+      return { token: localToken, expiry: Number(readStorage(localStorage, EXPIRY_KEY) || 0) };
+    }
+    const tabToken = readStorage(sessionStorage, SESSION_KEY);
+    if (tabToken) {
+      return { token: tabToken, expiry: Number(readStorage(sessionStorage, EXPIRY_KEY) || 0) };
+    }
+    return null;
+  }
+
+  async function api(path, options = {}) {
+    if (!API_BASE) throw new Error("api_not_configured");
+    const headers = { "Content-Type": "application/json" };
+    if (sessionToken) headers.Authorization = "Bearer " + sessionToken;
+    const response = await fetch(API_BASE + path, {
+      method: options.method || "GET",
+      headers,
+      body: options.body,
+      mode: "cors",
+      cache: "no-store"
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      const error = new Error(data.error || "request_failed");
+      error.status = response.status;
+      throw error;
+    }
+    return data;
+  }
+
+  function updateImage(imageData) {
+    if (imageData) {
+      $("profileAvatar").src = imageData;
+      $("profileAvatar").hidden = false;
+      $("avatarPlaceholder").hidden = true;
+    } else {
+      $("profileAvatar").removeAttribute("src");
+      $("profileAvatar").hidden = true;
+      $("avatarPlaceholder").hidden = false;
+    }
+  }
+
+  function renderProfile(user) {
+    profile = user;
+    $("profileUsername").textContent = "@" + user.username;
+    $("individualId").textContent = user.individualId || "—";
+    $("newUsername").value = user.username || "";
+    updateImage(user.avatarData || "");
+    $("profileTwoFactor").textContent = user.twoFactorEnabled ? "2FA ON" : "2FA OFF";
+    $("profileTwoFactor").dataset.state = user.twoFactorEnabled ? "on" : "off";
+    $("twoFactorBadge").textContent = user.twoFactorEnabled ? "ENABLED" : "OFF";
+    $("twoFactorBadge").dataset.state = user.twoFactorEnabled ? "on" : "off";
+    $("profilePassword").textContent = user.passwordConfigured ? "PASSWORD SET" : "PASSWORD MISSING";
+    $("profilePassword").dataset.state = user.passwordConfigured ? "on" : "off";
+    $("twoFactorOff").hidden = Boolean(user.twoFactorEnabled);
+    $("twoFactorOn").hidden = !user.twoFactorEnabled;
+    $("twoFactorSetup").hidden = true;
+    contentNode.hidden = false;
+  }
+
+  function setBusy(value, formId) {
+    busy = value;
+    const form = formId ? $(formId) : null;
+    if (form) form.querySelectorAll("button").forEach(button => { button.disabled = value; });
+    $("signOut").disabled = value;
+    $("copyIndividualId").disabled = value;
+  }
+
+  function mapError(error) {
+    switch (error.message) {
+      case "invalid_credentials": return "invalidCredentials";
+      case "invalid_username": return "invalidUsername";
+      case "username_already_exists": return "usernameTaken";
+      case "weak_password": return "passwordWeak";
+      case "invalid_two_factor_code": return "twoFactorCodeInvalid";
+      case "two_factor_already_enabled": return "twoFactorEnabled";
+      case "account_blocked": return "sessionExpired";
+      default: return "serviceUnavailable";
+    }
+  }
+
+  async function loadProfile() {
+    setStatus("loading");
+    const saved = sessionFromStorage();
+    if (!saved) {
+      setStatus("signedOut", "error");
+      return;
+    }
+    if (saved.expiry && saved.expiry <= Math.floor(Date.now() / 1000)) {
+      clearSession();
+      setStatus("sessionExpired", "error");
+      return;
+    }
+    sessionToken = saved.token;
+    try {
+      const payload = await api("/auth/me");
+      renderProfile(payload.user);
+      setStatus("loaded", "success");
+    } catch (error) {
+      if (error.status === 401 || error.status === 403) {
+        clearSession();
+        setStatus("sessionExpired", "error");
+      } else {
+        setStatus("serviceUnavailable", "error");
+      }
+    }
+  }
+
+  function applyLanguage(next) {
+    language = next === "ru" ? "ru" : "en";
+    document.documentElement.lang = language;
+    document.querySelectorAll("[data-en][data-ru]").forEach(node => {
+      const text = node.getAttribute("data-" + language);
+      if (text !== null) node.textContent = text;
+    });
+    $("languageToggle").textContent = language === "en" ? "EN / RU" : "RU / EN";
+    try { localStorage.setItem("jvr-index-lang", language); } catch (_) {}
+  }
+
+  async function submitUsername(event) {
+    event.preventDefault();
+    if (busy) return;
+    const username = $("newUsername").value.trim();
+    const currentPassword = $("usernameCurrentPassword").value;
+    if (!/^[A-Za-z0-9+._@-]{3,24}$/.test(username)) {
+      setStatus("invalidUsername", "error");
+      return;
+    }
+    setBusy(true, "usernameForm");
+    try {
+      const data = await api("/auth/profile", {
+        method: "PATCH",
+        body: JSON.stringify({ username, currentPassword })
+      });
+      renderProfile(data.user);
+      $("usernameCurrentPassword").value = "";
+      setStatus("profileSaved", "success");
+    } catch (error) {
+      const key = mapError(error);
+      setStatus(key, "error");
+    } finally {
+      setBusy(false, "usernameForm");
+    }
+  }
+
+  async function submitPassword(event) {
+    event.preventDefault();
+    if (busy) return;
+    const currentPassword = $("passwordCurrent").value;
+    const newPassword = $("passwordNew").value;
+    const confirmPassword = $("passwordConfirm").value;
+    if (newPassword.length < 12 || new TextEncoder().encode(newPassword).length > 128) {
+      setStatus("passwordWeak", "error");
+      return;
+    }
+    if (newPassword !== confirmPassword) {
+      setStatus("passwordMismatch", "error");
+      return;
+    }
+    setBusy(true, "passwordForm");
+    try {
+      await api("/auth/password", {
+        method: "POST",
+        body: JSON.stringify({ currentPassword, newPassword })
+      });
+      $("passwordForm").reset();
+      await loadProfile();
+      setStatus("passwordChanged", "success");
+    } catch (error) {
+      setStatus(mapError(error), "error");
+    } finally {
+      setBusy(false, "passwordForm");
+    }
+  }
+
+  function readFileAsDataUrl(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error("avatar_read_failed"));
+      reader.onload = () => resolve(String(reader.result || ""));
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function submitAvatar(event) {
+    event.preventDefault();
+    if (busy) return;
+    const file = $("avatarFile").files?.[0];
+    if (!file) {
+      setStatus("avatarInvalid", "error");
+      return;
+    }
+    if (!["image/png", "image/jpeg", "image/webp"].includes(file.type) || file.size > 512 * 1024) {
+      setStatus("avatarInvalid", "error");
+      return;
+    }
+    setBusy(true, "avatarForm");
+    try {
+      const imageData = await readFileAsDataUrl(file);
+      const data = await api("/auth/avatar", {
+        method: "POST",
+        body: JSON.stringify({ imageData })
+      });
+      renderProfile(data.user);
+      $("avatarForm").reset();
+      setStatus("avatarSaved", "success");
+    } catch (error) {
+      setStatus(error.message === "invalid_avatar" ? "avatarInvalid" : mapError(error), "error");
+    } finally {
+      setBusy(false, "avatarForm");
+    }
+  }
+
+  async function startTwoFactorSetup() {
+    if (busy) return;
+    setBusy(true);
+    try {
+      const data = await api("/auth/2fa/setup", { method: "POST", body: "{}" });
+      $("totpSecret").textContent = data.secret;
+      $("openAuthenticator").href = data.otpauthUrl;
+      $("twoFactorSetup").hidden = false;
+      $("twoFactorOff").hidden = true;
+      setStatus("twoFactorSetup", "info");
+      $("enableTwoFactorCode").focus();
+    } catch (error) {
+      setStatus(mapError(error), "error");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function enableTwoFactor(event) {
+    event.preventDefault();
+    if (busy) return;
+    const code = $("enableTwoFactorCode").value.trim();
+    if (!/^[0-9]{6}$/.test(code)) {
+      setStatus("twoFactorCodeInvalid", "error");
+      return;
+    }
+    setBusy(true, "enableTwoFactorForm");
+    try {
+      await api("/auth/2fa/enable", {
+        method: "POST",
+        body: JSON.stringify({ code })
+      });
+      $("enableTwoFactorForm").reset();
+      await loadProfile();
+      setStatus("twoFactorEnabled", "success");
+    } catch (error) {
+      setStatus(mapError(error), "error");
+    } finally {
+      setBusy(false, "enableTwoFactorForm");
+    }
+  }
+
+  async function disableTwoFactor(event) {
+    event.preventDefault();
+    if (busy) return;
+    const currentPassword = $("disableTwoFactorPassword").value;
+    const code = $("disableTwoFactorCode").value.trim();
+    if (!/^[0-9]{6}$/.test(code)) {
+      setStatus("twoFactorCodeInvalid", "error");
+      return;
+    }
+    setBusy(true, "disableTwoFactorForm");
+    try {
+      await api("/auth/2fa/disable", {
+        method: "POST",
+        body: JSON.stringify({ currentPassword, code })
+      });
+      $("disableTwoFactorForm").reset();
+      await loadProfile();
+      setStatus("twoFactorDisabled", "success");
+    } catch (error) {
+      setStatus(mapError(error), "error");
+    } finally {
+      setBusy(false, "disableTwoFactorForm");
+    }
+  }
+
+  async function signOut() {
+    if (busy) return;
+    setBusy(true);
+    try {
+      await api("/auth/logout", { method: "POST", body: "{}" });
+    } catch (_) {
+      // Local session is cleared even if the API is unreachable; it then expires server-side.
+    }
+    clearSession();
+    window.location.assign("./#top");
+  }
+
+  async function copyIndividualId() {
+    if (!profile?.individualId) return;
+    try {
+      await navigator.clipboard.writeText(profile.individualId);
+      setStatus("copySuccess", "success");
+    } catch (_) {
+      const range = document.createRange();
+      const node = $("individualId");
+      range.selectNodeContents(node);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      setStatus("copySuccess", "success");
+    }
+  }
+
+  $("usernameForm").addEventListener("submit", submitUsername);
+  $("passwordForm").addEventListener("submit", submitPassword);
+  $("avatarForm").addEventListener("submit", submitAvatar);
+  $("startTwoFactor").addEventListener("click", startTwoFactorSetup);
+  $("enableTwoFactorForm").addEventListener("submit", enableTwoFactor);
+  $("disableTwoFactorForm").addEventListener("submit", disableTwoFactor);
+  $("cancelTwoFactorSetup").addEventListener("click", async () => {
+    $("twoFactorSetup").hidden = true;
+    $("twoFactorOff").hidden = false;
+    $("enableTwoFactorForm").reset();
+    setStatus("loaded", "info");
+  });
+  $("copyIndividualId").addEventListener("click", copyIndividualId);
+  $("signOut").addEventListener("click", signOut);
+  $("languageToggle").addEventListener("click", () => applyLanguage(language === "en" ? "ru" : "en"));
+
+  let savedLanguage = "en";
+  try { savedLanguage = localStorage.getItem("jvr-index-lang") || "en"; } catch (_) {}
+  applyLanguage(savedLanguage);
+  loadProfile();
+})();
