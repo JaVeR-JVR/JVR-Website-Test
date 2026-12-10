@@ -213,6 +213,7 @@
       const key = mapError(error);
       setStatus(key, "error");
     } finally {
+      $("usernameCurrentPassword").value = "";
       setBusy(false, "usernameForm");
     }
   }
@@ -243,6 +244,9 @@
     } catch (error) {
       setStatus(mapError(error), "error");
     } finally {
+      $("passwordCurrent").value = "";
+      $("passwordNew").value = "";
+      $("passwordConfirm").value = "";
       setBusy(false, "passwordForm");
     }
   }
@@ -309,6 +313,7 @@
     } catch (error) {
       setStatus(mapError(error), "error");
     } finally {
+      $("twoFactorSetupPassword").value = "";
       setBusy(false);
     }
   }
@@ -333,6 +338,7 @@
     } catch (error) {
       setStatus(mapError(error), "error");
     } finally {
+      $("enableTwoFactorCode").value = "";
       setBusy(false, "enableTwoFactorForm");
     }
   }
@@ -358,6 +364,8 @@
     } catch (error) {
       setStatus(mapError(error), "error");
     } finally {
+      $("disableTwoFactorPassword").value = "";
+      $("disableTwoFactorCode").value = "";
       setBusy(false, "disableTwoFactorForm");
     }
   }
