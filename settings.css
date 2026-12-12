@@ -74,3 +74,12 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 @media(max-width:760px){.settings-topbar{padding:10px 14px}.settings-shell{width:calc(100% - 28px);padding-top:38px}.profile-card{grid-template-columns:auto minmax(0,1fr)}.identity-card{grid-column:1/-1}.settings-grid{grid-template-columns:1fr}}
 @media(max-width:450px){.settings-topbar{align-items:flex-start}.top-actions{justify-content:end;gap:5px}.quiet-button{padding:7px 8px;font-size:8px}.brand strong{font-size:11px}.brand small{font-size:8px}.profile-card{padding:14px;gap:13px}.profile-avatar-wrap,.profile-avatar,.avatar-placeholder{width:58px;height:58px}.settings-card{padding:15px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+
+.telegram-link-panel{padding-top:10px;border-top:1px solid var(--line);margin-top:12px}
+.telegram-link-panel .eyebrow{margin:3px 0}
+#telegramLinkCode{display:block;text-align:center;font-size:20px;letter-spacing:.22em;font-weight:700;user-select:all}
+#telegramLinkResult{display:grid;gap:12px}
+#telegramLinkedAccount{font-size:12px;color:var(--muted)}
+#telegramDisableConfirm{display:grid;gap:10px}
+.setup-divider{height:1px;background:var(--line);margin:2px 0}
