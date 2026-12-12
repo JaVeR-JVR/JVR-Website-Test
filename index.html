@@ -214,10 +214,10 @@
 
         <form class="account-form" id="loginTwoFactorPanel" hidden>
           <div class="account-field">
-            <span data-en="AUTHENTICATOR CODE" data-ru="КОД АУТЕНТИФИКАТОРА">AUTHENTICATOR CODE</span>
+            <span id="loginTwoFactorLabel" data-en="AUTHENTICATOR CODE" data-ru="КОД АУТЕНТИФИКАТОРА">AUTHENTICATOR CODE</span>
             <input id="loginTwoFactorCode" name="code" type="text" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" autocomplete="one-time-code" required>
           </div>
-          <p class="account-hint" data-en="Enter the current 6-digit code from your authenticator app." data-ru="Введите текущий шестизначный код из приложения-аутентификатора.">Enter the current 6-digit code from your authenticator app.</p>
+          <p id="loginTwoFactorHint" class="account-hint" data-en="Enter the current 6-digit code from your authenticator app." data-ru="Введите текущий шестизначный код из приложения-аутентификатора.">Enter the current 6-digit code from your authenticator app.</p>
           <button class="account-submit" type="submit" data-en="VERIFY & SIGN IN →" data-ru="ПОДТВЕРДИТЬ И ВОЙТИ →">VERIFY & SIGN IN →</button>
           <button class="account-tab" type="button" id="twoFactorBack" data-en="← BACK" data-ru="← НАЗАД">← BACK</button>
         </form>
@@ -304,6 +304,6 @@
   </script>
   <script src="account-config.js?v=8881397" defer></script>
   <script src="site.js" defer></script>
-  <script src="account.js?v=profile-20261211-1" defer></script>
+  <script src="account.js?v=telegram-2fa-20261212-2" defer></script>
 </body>
 </html>
