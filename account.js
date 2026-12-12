@@ -434,6 +434,7 @@
   twoFactorLoginPanel.addEventListener("submit", submitTwoFactorLogin);
   twoFactorBack.addEventListener("click", () => {
     pendingTwoFactorChallenge = "";
+    pendingTwoFactorMethod = "TOTP";
     twoFactorLoginPanel.hidden = true;
     loginPanel.hidden = false;
     twoFactorLoginPanel.reset();
