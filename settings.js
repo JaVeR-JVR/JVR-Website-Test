@@ -328,6 +328,7 @@
       $("openAuthenticator").href = data.otpauthUrl;
       $("twoFactorSetup").hidden = false;
       $("twoFactorOff").hidden = true;
+      $("telegramTwoFactorOff").hidden = true;
       $("twoFactorSetupPassword").value = "";
       setStatus("twoFactorSetup", "info");
       $("enableTwoFactorCode").focus();
@@ -536,6 +537,7 @@
   $("cancelTwoFactorSetup").addEventListener("click", () => {
     $("twoFactorSetup").hidden = true;
     $("twoFactorOff").hidden = false;
+    $("telegramTwoFactorOff").hidden = false;
     $("totpSecret").textContent = "";
     $("openAuthenticator").removeAttribute("href");
     $("enableTwoFactorForm").reset();
