@@ -43,6 +43,7 @@
     telegramAlreadyConnected: ["A Telegram account is already linked to this JVR account.", "К этому JVR-аккаунту уже привязан Telegram."],
     telegramBotUnavailable: ["The JVR Telegram bot is unavailable. Try again later.", "Telegram-бот JVR сейчас недоступен. Попробуйте позже."],
     telegramCodeDeliveryFailed: ["Telegram could not deliver the code. Open the bot and try again.", "Telegram не смог доставить код. Откройте бота и повторите попытку."],
+    tooManyAttempts: ["Too many security requests. Wait 15 minutes before trying again.", "Слишком много запросов безопасности. Повторите попытку через 15 минут."],
     copySuccess: ["Individual ID copied.", "Индивидуальный ID скопирован."]
   };
 
@@ -168,6 +169,7 @@
       case "telegram_already_connected": return "telegramAlreadyConnected";
       case "telegram_bot_unavailable": return "telegramBotUnavailable";
       case "telegram_code_delivery_failed": return "telegramCodeDeliveryFailed";
+      case "too_many_attempts": return "tooManyAttempts";
       case "login_challenge_expired": return "twoFactorCodeInvalid";
       case "account_blocked": return "sessionExpired";
       default: return "serviceUnavailable";
