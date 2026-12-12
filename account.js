@@ -31,6 +31,7 @@
   let previousFocus = null;
   let currentSession = null;
   let pendingTwoFactorChallenge = "";
+  let pendingTwoFactorMethod = "TOTP";
   let busy = false;
 
   function language() {
@@ -54,8 +55,9 @@
     until: ["Session expires", "Сессия истекает"],
     passwordMismatch: ["The passwords do not match.", "Пароли не совпадают."],
     tooManyAttempts: ["Too many attempts. Try again later.", "Слишком много попыток. Попробуйте позже."],
-    invalidTwoFactorCode: ["The authenticator code is invalid or expired.", "Код аутентификатора неверный или устарел."],
+    invalidTwoFactorCode: ["The verification code is invalid or expired.", "Код подтверждения неверный или устарел."],
     enterTwoFactorCode: ["Enter the current 6-digit code from your authenticator app.", "Введите текущий 6-значный код из приложения-аутентификатора."],
+    enterTelegramCode: ["A sign-in code was sent to your linked Telegram chat. Enter it below.", "Код для входа отправлен в подключённый Telegram-чат. Введите его ниже."],
     twoFactorNotConfigured: ["Two-factor authentication needs to be reconnected. Contact support.", "Двухфакторную защиту нужно подключить заново. Обратитесь в поддержку."],
     currentPasswordRequired: ["Enter your current password to confirm this change.", "Введите текущий пароль для подтверждения изменения."],
     passwordUnchanged: ["Choose a password different from your current one.", "Новый пароль должен отличаться от текущего."],
@@ -228,6 +230,7 @@
   function setTab(name) {
     const login = name === "login";
     pendingTwoFactorChallenge = "";
+    pendingTwoFactorMethod = "TOTP";
     twoFactorLoginPanel.hidden = true;
     loginPanel.hidden = !login;
     registerPanel.hidden = login;
@@ -264,6 +267,7 @@
       username_already_exists: "usernameTaken",
       login_challenge_expired: "invalidTwoFactorCode",
       two_factor_not_configured: "twoFactorNotConfigured",
+      telegram_code_delivery_failed: "serviceUnavailable",
       current_password_required: "currentPasswordRequired",
       password_unchanged: "passwordUnchanged"
     };
@@ -280,6 +284,7 @@
     registerPanel.reset();
     twoFactorLoginPanel.reset();
     pendingTwoFactorChallenge = "";
+    pendingTwoFactorMethod = "TOTP";
     renderSession(payload.user, payload.expiresAt);
     hideProfileMenu();
     message("signedIn", "success");
@@ -316,10 +321,22 @@
       });
       if (payload.requiresTwoFactor) {
         pendingTwoFactorChallenge = payload.challengeToken;
+        pendingTwoFactorMethod = String(payload.method || "TOTP").toUpperCase();
         document.getElementById("loginPassword").value = "";
         loginPanel.hidden = true;
         twoFactorLoginPanel.hidden = false;
-        message("enterTwoFactorCode", "info");
+        const telegramLogin = pendingTwoFactorMethod === "TELEGRAM";
+        const codeLabel = document.getElementById("loginTwoFactorLabel");
+        const codeHint = document.getElementById("loginTwoFactorHint");
+        if (codeLabel) codeLabel.textContent = language() === "ru"
+          ? (telegramLogin ? "КОД ИЗ TELEGRAM" : "КОД АУТЕНТИФИКАТОРА")
+          : (telegramLogin ? "TELEGRAM CODE" : "AUTHENTICATOR CODE");
+        if (codeHint) {
+          const key = telegramLogin ? "enterTelegramCode" : "enterTwoFactorCode";
+          const value = copy[key];
+          codeHint.textContent = value[language() === "ru" ? 1 : 0];
+        }
+        message(telegramLogin ? "enterTelegramCode" : "enterTwoFactorCode", "info");
         twoFactorCode.focus();
         return;
       }
