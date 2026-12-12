@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#090909">
   <meta name="description" content="Manage your JVR account profile and security settings.">
   <title>JVR Account Settings</title>
-  <link rel="stylesheet" href="settings.css?v=1">
+  <link rel="stylesheet" href="settings.css?v=telegram-2fa-20261212-2">
   <script src="account-config.js?v=8881397" defer></script>
-  <script src="settings.js?v=1" defer></script>
+  <script src="settings.js?v=telegram-2fa-20261212-2" defer></script>
 </head>
 <body>
   <header class="settings-topbar">
@@ -99,11 +99,24 @@
             <div><div class="eyebrow">04 / ACCOUNT SECURITY</div><h2 data-en="Two-factor authentication" data-ru="Двухфакторная защита">Two-factor authentication</h2></div>
             <span id="twoFactorBadge" class="status-chip">OFF</span>
           </div>
-          <p data-en="Add an authenticator app. You'll need its one-time code each time you sign in with your password." data-ru="Подключите приложение-аутентификатор. Одноразовый код будет нужен при каждом входе вместе с паролем.">Add an authenticator app. You'll need its one-time code each time you sign in with your password.</p>
+          <p data-en="Choose an authenticator app or your dedicated JVR Telegram 2FA bot. Only one method can be active at a time." data-ru="Выберите приложение-аутентификатор или отдельный Telegram 2FA-бот JVR. Одновременно может быть активен только один способ.">Choose an authenticator app or your dedicated JVR Telegram 2FA bot. Only one method can be active at a time.</p>
 
           <div id="twoFactorOff" class="form-stack">
             <label><span data-en="CURRENT PASSWORD" data-ru="ТЕКУЩИЙ ПАРОЛЬ">CURRENT PASSWORD</span><input id="twoFactorSetupPassword" type="password" maxlength="128" autocomplete="current-password" required></label>
             <button id="startTwoFactor" class="primary-button" type="button" data-en="CONNECT AUTHENTICATOR →" data-ru="ПОДКЛЮЧИТЬ АУТЕНТИФИКАТОР →">CONNECT AUTHENTICATOR →</button>
+          </div>
+
+          <div id="telegramTwoFactorOff" class="form-stack telegram-link-panel">
+            <div class="setup-divider"></div>
+            <div class="eyebrow">TELEGRAM / SECOND FACTOR</div>
+            <label><span data-en="CURRENT PASSWORD" data-ru="ТЕКУЩИЙ ПАРОЛЬ">CURRENT PASSWORD</span><input id="telegramLinkPassword" type="password" maxlength="128" autocomplete="current-password" required></label>
+            <button id="startTelegramLink" class="primary-button" type="button" data-en="GENERATE TELEGRAM CODE →" data-ru="СОЗДАТЬ КОД TELEGRAM →">GENERATE TELEGRAM CODE →</button>
+            <div id="telegramLinkResult" class="twofa-setup" hidden>
+              <p data-en="Open your dedicated JVR 2FA bot, press Connect 2FA and enter this code. It is valid for 5 minutes and can be used once." data-ru="Откройте отдельный JVR 2FA-бот, нажмите «Подключить 2FA» и введите этот код. Он действует 5 минут и используется один раз.">Open your dedicated JVR 2FA bot, press Connect 2FA and enter this code. It is valid for 5 minutes and can be used once.</p>
+              <code id="telegramLinkCode" class="secret-code">••••••••</code>
+              <a id="telegramBotLink" class="text-link" href="#" target="_blank" rel="noopener noreferrer" data-en="OPEN JVR 2FA BOT ↗" data-ru="ОТКРЫТЬ JVR 2FA-БОТ ↗">OPEN JVR 2FA BOT ↗</a>
+              <button id="refreshTelegramLink" class="copy-button" type="button" data-en="CHECK CONNECTION STATUS" data-ru="ПРОВЕРИТЬ ПОДКЛЮЧЕНИЕ">CHECK CONNECTION STATUS</button>
+            </div>
           </div>
 
           <div id="twoFactorSetup" class="twofa-setup" hidden>
@@ -130,7 +143,20 @@
               <button class="danger-button" type="submit" data-en="DISABLE 2FA" data-ru="ОТКЛЮЧИТЬ 2FA">DISABLE 2FA</button>
             </form>
           </div>
-          <div class="security-note" data-en="Your authenticator secret is encrypted before it is stored. Copy it to a secure password manager before enabling 2FA. Recovery codes are not available yet. Your Individual ID is not a password or a 2FA secret." data-ru="Секрет аутентификатора шифруется перед сохранением. До включения 2FA сохраните его в надёжном менеджере паролей. Кодов восстановления пока нет. Индивидуальный ID — не пароль и не секрет 2FA.">Your authenticator secret is encrypted before it is stored. Copy it to a secure password manager before enabling 2FA. Recovery codes are not available yet. Your Individual ID is not a password or a 2FA secret.</div>
+
+          <div id="telegramTwoFactorOn" hidden>
+            <p class="success-note" data-en="Telegram is linked. A fresh sign-in code will be delivered to this private chat." data-ru="Telegram подключён. Одноразовые коды для входа будут приходить в этот личный чат.">Telegram is linked. A fresh sign-in code will be delivered to this private chat.</p>
+            <p id="telegramLinkedAccount" class="profile-meta" hidden></p>
+            <form id="telegramDisableForm" class="form-stack">
+              <label><span data-en="CURRENT PASSWORD" data-ru="ТЕКУЩИЙ ПАРОЛЬ">CURRENT PASSWORD</span><input id="telegramDisablePassword" type="password" maxlength="128" autocomplete="current-password" required></label>
+              <button id="sendTelegramDisableCode" class="copy-button" type="button" data-en="SEND DISABLE CONFIRMATION CODE" data-ru="ОТПРАВИТЬ КОД ДЛЯ ОТКЛЮЧЕНИЯ">SEND DISABLE CONFIRMATION CODE</button>
+              <div id="telegramDisableConfirm" class="form-stack" hidden>
+                <label><span data-en="TELEGRAM CODE" data-ru="КОД ИЗ TELEGRAM">TELEGRAM CODE</span><input id="telegramDisableCode" inputmode="numeric" pattern="[0-9]{8}" minlength="8" maxlength="8" autocomplete="one-time-code" required></label>
+                <button class="danger-button" type="submit" data-en="DISABLE TELEGRAM 2FA" data-ru="ОТКЛЮЧИТЬ TELEGRAM 2FA">DISABLE TELEGRAM 2FA</button>
+              </div>
+            </form>
+          </div>
+          <div class="security-note" data-en="Authenticator secrets are encrypted at rest. Telegram connection and sign-in codes are single-use and expire after 5 minutes. Recovery requires a support ticket reviewed by JVR staff. Your Individual ID is not a password or 2FA secret." data-ru="Секреты аутентификатора шифруются при хранении. Коды подключения и входа через Telegram одноразовые и действуют 5 минут. Восстановление выполняется через обращение в поддержку JVR. Individual ID — не пароль и не секрет 2FA.">Authenticator secrets are encrypted at rest. Telegram connection and sign-in codes are single-use and expire after 5 minutes. Recovery requires a support ticket reviewed by JVR staff. Your Individual ID is not a password or 2FA secret.</div>
         </article>
       </section>
       <footer class="settings-footer">JVR PLATFORM / IDENTITY & ACCESS</footer>
