@@ -12,6 +12,7 @@
   let profile = null;
   let language = "en";
   let busy = false;
+  let telegramDisableChallenge = "";
 
   const messages = {
     loading: ["Loading your account…", "Загружаем ваш аккаунт…"],
@@ -34,7 +35,14 @@
     twoFactorSetup: ["Scan or manually enter the secret in your authenticator app, then enter its current 6-digit code.", "Добавьте секрет в приложение-аутентификатор вручную, затем введите текущий 6-значный код."],
     twoFactorEnabled: ["Two-factor authentication is enabled.", "Двухфакторная защита включена."],
     twoFactorDisabled: ["Two-factor authentication is disabled.", "Двухфакторная защита отключена."],
-    twoFactorCodeInvalid: ["The authenticator code is invalid or expired.", "Код аутентификатора неверный или устарел."],
+    twoFactorCodeInvalid: ["The verification code is invalid or expired.", "Код подтверждения неверный или устарел."],
+    telegramLinkReady: ["Open the JVR bot and press Start to finish linking. This link expires in 10 minutes.", "Откройте бота JVR и нажмите Start для завершения привязки. Ссылка действует 10 минут."],
+    telegramLinked: ["Telegram is connected and enabled as your second factor.", "Telegram подключён и включён как второй фактор."],
+    telegramNotLinked: ["Telegram has not been linked yet. Open the link and press Start in the bot.", "Telegram ещё не подключён. Откройте ссылку и нажмите Start в боте."],
+    telegramCodeSent: ["A confirmation code was sent to your linked Telegram chat.", "Код подтверждения отправлен в подключённый Telegram-чат."],
+    telegramAlreadyConnected: ["A Telegram account is already linked to this JVR account.", "К этому JVR-аккаунту уже привязан Telegram."],
+    telegramBotUnavailable: ["The JVR Telegram bot is unavailable. Try again later.", "Telegram-бот JVR сейчас недоступен. Попробуйте позже."],
+    telegramCodeDeliveryFailed: ["Telegram could not deliver the code. Open the bot and try again.", "Telegram не смог доставить код. Откройте бота и повторите попытку."],
     copySuccess: ["Individual ID copied.", "Индивидуальный ID скопирован."]
   };
 
@@ -115,14 +123,19 @@
     $("individualId").textContent = user.individualId || "—";
     $("newUsername").value = user.username || "";
     updateImage(user.avatarData || "");
-    $("profileTwoFactor").textContent = user.twoFactorEnabled ? "2FA ON" : "2FA OFF";
-    $("profileTwoFactor").dataset.state = user.twoFactorEnabled ? "on" : "off";
-    $("twoFactorBadge").textContent = user.twoFactorEnabled ? "ENABLED" : "OFF";
-    $("twoFactorBadge").dataset.state = user.twoFactorEnabled ? "on" : "off";
+    const factorProvider = String(user.twoFactorProvider || "").toUpperCase();
+    const factorEnabled = Boolean(user.twoFactorEnabled);
+    const factorLabel = factorProvider === "TELEGRAM" ? "TELEGRAM" : "TOTP";
+    $("profileTwoFactor").textContent = factorEnabled ? "2FA " + factorLabel : "2FA OFF";
+    $("profileTwoFactor").dataset.state = factorEnabled ? "on" : "off";
+    $("twoFactorBadge").textContent = factorEnabled ? factorLabel : "OFF";
+    $("twoFactorBadge").dataset.state = factorEnabled ? "on" : "off";
     $("profilePassword").textContent = user.passwordConfigured ? "PASSWORD SET" : "PASSWORD MISSING";
     $("profilePassword").dataset.state = user.passwordConfigured ? "on" : "off";
-    $("twoFactorOff").hidden = Boolean(user.twoFactorEnabled);
-    $("twoFactorOn").hidden = !user.twoFactorEnabled;
+    $("twoFactorOff").hidden = factorEnabled;
+    $("telegramTwoFactorOff").hidden = factorEnabled;
+    $("twoFactorOn").hidden = !factorEnabled || factorProvider !== "TOTP";
+    $("telegramTwoFactorOn").hidden = !factorEnabled || factorProvider !== "TELEGRAM";
     $("twoFactorSetup").hidden = true;
     if (user.twoFactorEnabled) {
       $("totpSecret").textContent = "";
@@ -152,6 +165,10 @@
       case "weak_password": return "passwordWeak";
       case "invalid_two_factor_code": return "twoFactorCodeInvalid";
       case "two_factor_already_enabled": return "twoFactorEnabled";
+      case "telegram_already_connected": return "telegramAlreadyConnected";
+      case "telegram_bot_unavailable": return "telegramBotUnavailable";
+      case "telegram_code_delivery_failed": return "telegramCodeDeliveryFailed";
+      case "login_challenge_expired": return "twoFactorCodeInvalid";
       case "account_blocked": return "sessionExpired";
       default: return "serviceUnavailable";
     }
@@ -374,6 +391,94 @@
     }
   }
 
+  async function startTelegramLink() {
+    if (busy) return;
+    const currentPassword = $("telegramLinkPassword").value;
+    if (!currentPassword) {
+      setStatus("invalidCredentials", "error");
+      $("telegramLinkPassword").focus();
+      return;
+    }
+    setBusy(true, "telegramTwoFactorOff");
+    try {
+      const data = await api("/auth/telegram/link", {
+        method: "POST",
+        body: JSON.stringify({ currentPassword })
+      });
+      $("telegramStartLink").href = data.botUrl;
+      $("telegramLinkResult").hidden = false;
+      setStatus("telegramLinkReady", "success");
+    } catch (error) {
+      setStatus(mapError(error), "error");
+    } finally {
+      $("telegramLinkPassword").value = "";
+      setBusy(false, "telegramTwoFactorOff");
+    }
+  }
+
+  async function refreshTelegramLinkStatus() {
+    await loadProfile();
+    if (profile?.twoFactorEnabled && String(profile.twoFactorProvider || "").toUpperCase() === "TELEGRAM") {
+      setStatus("telegramLinked", "success");
+    } else {
+      setStatus("telegramNotLinked", "info");
+    }
+  }
+
+  async function requestTelegramDisableCode() {
+    if (busy) return;
+    const currentPassword = $("telegramDisablePassword").value;
+    if (!currentPassword) {
+      setStatus("invalidCredentials", "error");
+      $("telegramDisablePassword").focus();
+      return;
+    }
+    setBusy(true, "telegramDisableForm");
+    try {
+      const data = await api("/auth/telegram/disable/request", {
+        method: "POST",
+        body: JSON.stringify({ currentPassword })
+      });
+      telegramDisableChallenge = data.challengeToken || "";
+      if (!telegramDisableChallenge) throw new Error("telegram_code_delivery_failed");
+      $("telegramDisableConfirm").hidden = false;
+      $("telegramDisableCode").focus();
+      setStatus("telegramCodeSent", "info");
+    } catch (error) {
+      setStatus(mapError(error), "error");
+    } finally {
+      setBusy(false, "telegramDisableForm");
+    }
+  }
+
+  async function disableTelegramTwoFactor(event) {
+    event.preventDefault();
+    if (busy || !telegramDisableChallenge) return;
+    const currentPassword = $("telegramDisablePassword").value;
+    const code = $("telegramDisableCode").value.trim();
+    if (!/^[0-9]{6}$/.test(code)) {
+      setStatus("twoFactorCodeInvalid", "error");
+      return;
+    }
+    setBusy(true, "telegramDisableForm");
+    try {
+      await api("/auth/2fa/disable", {
+        method: "POST",
+        body: JSON.stringify({ currentPassword, code, challengeToken: telegramDisableChallenge })
+      });
+      telegramDisableChallenge = "";
+      $("telegramDisableForm").reset();
+      $("telegramDisableConfirm").hidden = true;
+      await loadProfile();
+      setStatus("twoFactorDisabled", "success");
+    } catch (error) {
+      setStatus(mapError(error), "error");
+    } finally {
+      $("telegramDisableCode").value = "";
+      setBusy(false, "telegramDisableForm");
+    }
+  }
+
   async function signOut() {
     if (busy) return;
     setBusy(true);
@@ -424,6 +529,10 @@
   $("startTwoFactor").addEventListener("click", startTwoFactorSetup);
   $("enableTwoFactorForm").addEventListener("submit", enableTwoFactor);
   $("disableTwoFactorForm").addEventListener("submit", disableTwoFactor);
+  $("startTelegramLink").addEventListener("click", startTelegramLink);
+  $("refreshTelegramLink").addEventListener("click", refreshTelegramLinkStatus);
+  $("sendTelegramDisableCode").addEventListener("click", requestTelegramDisableCode);
+  $("telegramDisableForm").addEventListener("submit", disableTelegramTwoFactor);
   $("cancelTwoFactorSetup").addEventListener("click", () => {
     $("twoFactorSetup").hidden = true;
     $("twoFactorOff").hidden = false;
