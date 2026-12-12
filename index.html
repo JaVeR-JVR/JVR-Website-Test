@@ -214,10 +214,10 @@
 
         <form class="account-form" id="loginTwoFactorPanel" hidden>
           <div class="account-field">
-            <span data-en="AUTHENTICATOR CODE" data-ru="КОД АУТЕНТИФИКАТОРА">AUTHENTICATOR CODE</span>
+            <span id="loginTwoFactorLabel" data-en="AUTHENTICATOR CODE" data-ru="КОД АУТЕНТИФИКАТОРА">AUTHENTICATOR CODE</span>
             <input id="loginTwoFactorCode" name="code" type="text" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" autocomplete="one-time-code" required>
           </div>
-          <p class="account-hint" data-en="Enter the current 6-digit code from your authenticator app." data-ru="Введите текущий шестизначный код из приложения-аутентификатора.">Enter the current 6-digit code from your authenticator app.</p>
+          <p id="loginTwoFactorHint" class="account-hint" data-en="Enter the current 6-digit code from your authenticator app." data-ru="Введите текущий шестизначный код из приложения-аутентификатора.">Enter the current 6-digit code from your authenticator app.</p>
           <button class="account-submit" type="submit" data-en="VERIFY & SIGN IN →" data-ru="ПОДТВЕРДИТЬ И ВОЙТИ →">VERIFY & SIGN IN →</button>
           <button class="account-tab" type="button" id="twoFactorBack" data-en="← BACK" data-ru="← НАЗАД">← BACK</button>
         </form>
@@ -262,7 +262,7 @@
 
       <div class="account-security-note">
         <strong data-en="ACCOUNT SECURITY" data-ru="БЕЗОПАСНОСТЬ АККАУНТА">ACCOUNT SECURITY</strong>
-        <span data-en="Account records are kept by the JVR Telegram bot service. The private channel receives account event notices only; passwords and password hashes are never sent to Telegram. Two-factor verification will be added later." data-ru="Записи аккаунтов хранит сервис Telegram-бота JVR. В закрытый канал поступают только уведомления о событиях аккаунта; пароли и их хэши в Telegram не отправляются. Двухфакторная проверка будет добавлена позже.">Account records are kept by the JVR Telegram bot service. The private channel receives account event notices only; passwords and password hashes are never sent to Telegram. Two-factor verification will be added later.</span>
+        <span data-en="Account records are kept by the JVR account service. Passwords and one-time codes are never posted to the private registry channel. Sign-in can use an authenticator app or your linked Telegram bot." data-ru="Записи аккаунтов хранит сервис JVR. Пароли и одноразовые коды никогда не публикуются в закрытом канале реестра. Для входа можно использовать приложение-аутентификатор или подключённого Telegram-бота.">Account records are kept by the JVR account service. Passwords and one-time codes are never posted to the private registry channel. Sign-in can use an authenticator app or your linked Telegram bot.</span>
       </div>
       <div class="account-preview-label"><span>JVR_PROD / ACCOUNT SYSTEM</span><span data-en="TEST ACCOUNT" data-ru="ТЕСТОВЫЙ АККАУНТ">TEST ACCOUNT</span></div>
     </div>
@@ -304,6 +304,6 @@
   </script>
   <script src="account-config.js?v=8881397" defer></script>
   <script src="site.js" defer></script>
-  <script src="account.js?v=profile-20261211-1" defer></script>
+  <script src="account.js?v=telegram-2fa-20261212-1" defer></script>
 </body>
 </html>
