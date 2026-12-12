@@ -31,6 +31,7 @@
   let previousFocus = null;
   let currentSession = null;
   let pendingTwoFactorChallenge = "";
+  let pendingTwoFactorMethod = "TOTP";
   let busy = false;
 
   function language() {
@@ -54,8 +55,9 @@
     until: ["Session expires", "Сессия истекает"],
     passwordMismatch: ["The passwords do not match.", "Пароли не совпадают."],
     tooManyAttempts: ["Too many attempts. Try again later.", "Слишком много попыток. Попробуйте позже."],
-    invalidTwoFactorCode: ["The authenticator code is invalid or expired.", "Код аутентификатора неверный или устарел."],
+    invalidTwoFactorCode: ["The verification code is invalid or expired.", "Код подтверждения неверный или устаревший."],
     enterTwoFactorCode: ["Enter the current 6-digit code from your authenticator app.", "Введите текущий 6-значный код из приложения-аутентификатора."],
+    enterTelegramCode: ["A one-time sign-in code was sent to your linked Telegram chat. Enter the 8-digit code below.", "Одноразовый код для входа отправлен в привязанный Telegram-чат. Введите код из 8 цифр."],
     twoFactorNotConfigured: ["Two-factor authentication needs to be reconnected. Contact support.", "Двухфакторную защиту нужно подключить заново. Обратитесь в поддержку."],
     currentPasswordRequired: ["Enter your current password to confirm this change.", "Введите текущий пароль для подтверждения изменения."],
     passwordUnchanged: ["Choose a password different from your current one.", "Новый пароль должен отличаться от текущего."],
@@ -228,6 +230,7 @@
   function setTab(name) {
     const login = name === "login";
     pendingTwoFactorChallenge = "";
+    pendingTwoFactorMethod = "TOTP";
     twoFactorLoginPanel.hidden = true;
     loginPanel.hidden = !login;
     registerPanel.hidden = login;
@@ -280,6 +283,7 @@
     registerPanel.reset();
     twoFactorLoginPanel.reset();
     pendingTwoFactorChallenge = "";
+    pendingTwoFactorMethod = "TOTP";
     renderSession(payload.user, payload.expiresAt);
     hideProfileMenu();
     message("signedIn", "success");
@@ -316,10 +320,30 @@
       });
       if (payload.requiresTwoFactor) {
         pendingTwoFactorChallenge = payload.challengeToken;
+        pendingTwoFactorMethod = String(payload.method || "TOTP").toUpperCase();
         document.getElementById("loginPassword").value = "";
         loginPanel.hidden = true;
         twoFactorLoginPanel.hidden = false;
-        message("enterTwoFactorCode", "info");
+        const telegramLogin = pendingTwoFactorMethod === "TELEGRAM";
+        const codeLabel = document.getElementById("loginTwoFactorLabel");
+        const codeHint = document.getElementById("loginTwoFactorHint");
+        if (codeLabel) {
+          codeLabel.dataset.en = telegramLogin ? "TELEGRAM CODE" : "AUTHENTICATOR CODE";
+          codeLabel.dataset.ru = telegramLogin ? "КОД ИЗ TELEGRAM" : "КОД АУТЕНТИФИКАТОРА";
+          codeLabel.textContent = codeLabel.dataset[language()];
+        }
+        if (codeHint) {
+          const value = copy[telegramLogin ? "enterTelegramCode" : "enterTwoFactorCode"];
+          codeHint.dataset.en = value[0];
+          codeHint.dataset.ru = value[1];
+          codeHint.textContent = value[language() === "ru" ? 1 : 0];
+        }
+        twoFactorCode.inputMode = "numeric";
+        twoFactorCode.pattern = telegramLogin ? "[0-9]{8}" : "[0-9]{6}";
+        twoFactorCode.minLength = telegramLogin ? 8 : 6;
+        twoFactorCode.maxLength = telegramLogin ? 8 : 6;
+        twoFactorCode.value = "";
+        message(telegramLogin ? "enterTelegramCode" : "enterTwoFactorCode", "info");
         twoFactorCode.focus();
         return;
       }
@@ -335,7 +359,9 @@
     event.preventDefault();
     if (busy || !pendingTwoFactorChallenge) return;
     const code = twoFactorCode.value.trim();
-    if (!/^[0-9]{6}$/.test(code)) {
+    const expectedLength = pendingTwoFactorMethod === "TELEGRAM" ? 8 : 6;
+    const codePattern = expectedLength === 8 ? /^[0-9]{8}$/ : /^[0-9]{6}$/;
+    if (!codePattern.test(code)) {
       message("invalidTwoFactorCode", "error");
       return;
     }
@@ -417,6 +443,7 @@
   twoFactorLoginPanel.addEventListener("submit", submitTwoFactorLogin);
   twoFactorBack.addEventListener("click", () => {
     pendingTwoFactorChallenge = "";
+    pendingTwoFactorMethod = "TOTP";
     twoFactorLoginPanel.hidden = true;
     loginPanel.hidden = false;
     twoFactorLoginPanel.reset();
