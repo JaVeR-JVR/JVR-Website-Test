@@ -137,6 +137,11 @@
     $("telegramTwoFactorOff").hidden = factorEnabled;
     $("twoFactorOn").hidden = !factorEnabled || factorProvider !== "TOTP";
     $("telegramTwoFactorOn").hidden = !factorEnabled || factorProvider !== "TELEGRAM";
+    const linkedTelegramUsername = String(user.telegramUsername || "").trim().replace(/^@/, "");
+    $("telegramLinkedAccount").hidden = !factorEnabled || factorProvider !== "TELEGRAM" || !linkedTelegramUsername;
+    $("telegramLinkedAccount").textContent = language === "ru"
+      ? "Подключённый аккаунт: @" + linkedTelegramUsername
+      : "Linked account: @" + linkedTelegramUsername;
     $("twoFactorSetup").hidden = true;
     if (user.twoFactorEnabled) {
       $("totpSecret").textContent = "";
