@@ -328,12 +328,16 @@
         const telegramLogin = pendingTwoFactorMethod === "TELEGRAM";
         const codeLabel = document.getElementById("loginTwoFactorLabel");
         const codeHint = document.getElementById("loginTwoFactorHint");
-        if (codeLabel) codeLabel.textContent = language() === "ru"
-          ? (telegramLogin ? "КОД ИЗ TELEGRAM" : "КОД АУТЕНТИФИКАТОРА")
-          : (telegramLogin ? "TELEGRAM CODE" : "AUTHENTICATOR CODE");
+        if (codeLabel) {
+          codeLabel.dataset.en = telegramLogin ? "TELEGRAM CODE" : "AUTHENTICATOR CODE";
+          codeLabel.dataset.ru = telegramLogin ? "КОД ИЗ TELEGRAM" : "КОД АУТЕНТИФИКАТОРА";
+          codeLabel.textContent = codeLabel.dataset[language()];
+        }
         if (codeHint) {
           const key = telegramLogin ? "enterTelegramCode" : "enterTwoFactorCode";
           const value = copy[key];
+          codeHint.dataset.en = value[0];
+          codeHint.dataset.ru = value[1];
           codeHint.textContent = value[language() === "ru" ? 1 : 0];
         }
         message(telegramLogin ? "enterTelegramCode" : "enterTwoFactorCode", "info");
