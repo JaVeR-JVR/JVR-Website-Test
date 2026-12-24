@@ -14,9 +14,9 @@
   const profileMenuAvatar = document.getElementById("profileMenuAvatar");
   const profileMenuUsername = document.getElementById("profileMenuUsername");
   const profileMenuRole = document.getElementById("profileMenuRole");
-  const hiddenRoofLink = document.getElementById("hiddenRoofLink");
+  const workspaceEntryLink = document.getElementById("workspaceEntryLink");
   const accountRole = document.getElementById("accountRole");
-  const accountHiddenRoofLink = document.getElementById("accountHiddenRoofLink");
+  const accountWorkspaceEntryLink = document.getElementById("accountWorkspaceEntryLink");
   const profileSignOut = document.getElementById("profileSignOut");
   const twoFactorLoginPanel = document.getElementById("loginTwoFactorPanel");
   const twoFactorCode = document.getElementById("loginTwoFactorCode");
@@ -190,8 +190,8 @@
       node.hidden = !user;
     });
 
-    if (hiddenRoofLink) hiddenRoofLink.hidden = !privileged;
-    if (accountHiddenRoofLink) accountHiddenRoofLink.hidden = !privileged;
+    if (workspaceEntryLink) workspaceEntryLink.hidden = !privileged;
+    if (accountWorkspaceEntryLink) accountWorkspaceEntryLink.hidden = !privileged;
   }
 
   function updateAccountButton(user) {

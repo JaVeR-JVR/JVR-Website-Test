@@ -35,8 +35,8 @@ jobs:
           grep -q 'id="enableTwoFactorCode"' settings.html
           grep -q 'id="profileMenuRole"' index.html
           grep -q 'id="accountRole"' index.html
-          grep -q 'id="hiddenRoofLink"' index.html
-          grep -q 'id="accountHiddenRoofLink"' index.html
+          grep -q 'id="workspaceEntryLink"' index.html
+          grep -q 'id="accountWorkspaceEntryLink"' index.html
           grep -q 'function updateRolePresentation(user)' account.js
           grep -q 'role === "moderator" || role === "admin"' account.js
           grep -q 'id="gate"' hrc1bj9j.html
