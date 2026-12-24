@@ -2,7 +2,7 @@ name: Test website account scripts
 
 on:
   push:
-    branches: [feat/telegram-native-account-auth]
+    branches: [main, feat/telegram-native-account-auth]
   pull_request:
     branches: [main]
 
