@@ -3,6 +3,7 @@
 
   const accountConfig = window.JVR_ACCOUNT_CONFIG || {};
   const apiBase = String(accountConfig.apiBaseUrl || "").trim().replace(/\/+$/, "");
+  const clientDeliveryBase = String(accountConfig.clientDeliveryBaseUrl || apiBase).trim().replace(/\/+$/, "");
   const sessionKey = "jvr.telegram.session";
   const gate = document.getElementById("gate");
   const form = document.getElementById("nickname-form");
@@ -61,7 +62,7 @@
   }
 
   async function loadProtectedClient(token, account, nickname) {
-    const response = await fetch(apiBase + "/hrc1bj9j/client.js", {
+    const response = await fetch(clientDeliveryBase + "/hrc1bj9j/client.js", {
       method: "GET",
       headers: { Authorization: "Bearer " + token },
       cache: "no-store",
