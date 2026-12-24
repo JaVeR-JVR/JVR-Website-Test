@@ -13,6 +13,10 @@
   const profileMenu = document.getElementById("profileMenu");
   const profileMenuAvatar = document.getElementById("profileMenuAvatar");
   const profileMenuUsername = document.getElementById("profileMenuUsername");
+  const profileMenuRole = document.getElementById("profileMenuRole");
+  const hiddenRoofLink = document.getElementById("hiddenRoofLink");
+  const accountRole = document.getElementById("accountRole");
+  const accountHiddenRoofLink = document.getElementById("accountHiddenRoofLink");
   const profileSignOut = document.getElementById("profileSignOut");
   const twoFactorLoginPanel = document.getElementById("loginTwoFactorPanel");
   const twoFactorCode = document.getElementById("loginTwoFactorCode");
@@ -173,8 +177,26 @@
     openModal();
   }
 
+  function updateRolePresentation(user) {
+    const allowedRoles = new Set(["user", "moderator", "admin"]);
+    const suppliedRole = String(user && user.role || "user").trim().toLowerCase();
+    const role = allowedRoles.has(suppliedRole) ? suppliedRole : "user";
+    const privileged = Boolean(user) && (role === "moderator" || role === "admin");
+
+    [profileMenuRole, accountRole].forEach((node) => {
+      if (!node) return;
+      node.textContent = role.toUpperCase();
+      node.dataset.role = role;
+      node.hidden = !user;
+    });
+
+    if (hiddenRoofLink) hiddenRoofLink.hidden = !privileged;
+    if (accountHiddenRoofLink) accountHiddenRoofLink.hidden = !privileged;
+  }
+
   function updateAccountButton(user) {
     const label = openButton.querySelector("span");
+    updateRolePresentation(user);
     if (user) {
       label.textContent = "@" + user.username;
       openButton.setAttribute("aria-label", "JVR account: " + user.username);
