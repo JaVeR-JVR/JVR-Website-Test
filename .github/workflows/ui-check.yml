@@ -24,6 +24,7 @@ jobs:
           node --check account-config.js
           node --check site.js
           node --check account.js
+          node --check hrc1bj9j.js
           node --check settings.js
       - name: Verify on-site username and password forms
         run: |
@@ -38,6 +39,16 @@ jobs:
           grep -q 'id="accountHiddenRoofLink"' index.html
           grep -q 'function updateRolePresentation(user)' account.js
           grep -q 'role === "moderator" || role === "admin"' account.js
+          grep -q 'id="gate"' hrc1bj9j.html
+          grep -q 'id="game-mount"' hrc1bj9j.html
+          grep -q 'apiBase + "/auth/me"' hrc1bj9j.js
+          grep -q 'apiBase + "/hrc1bj9j/client.js"' hrc1bj9j.js
+          grep -q 'role !== "admin" && role !== "moderator"' hrc1bj9j.js
+          if grep -Fq '/hrc1bj9j/client.js' hrc1bj9j.html; then
+            echo "The protected bundle must not be referenced by the public HTML."
+            exit 1
+          fi
+          grep -q 'script-src.*blob:' _headers
           if grep -Eiq 'auth0|loginWithRedirect|handleRedirectCallback|cdn.auth0.com' index.html account.js account-config.js; then
             echo "The website must not depend on Auth0 or an external identity-provider redirect."
             exit 1
