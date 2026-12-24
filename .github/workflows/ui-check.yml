@@ -42,7 +42,8 @@ jobs:
           grep -q 'id="gate"' hrc1bj9j.html
           grep -q 'id="game-mount"' hrc1bj9j.html
           grep -q 'apiBase + "/auth/me"' hrc1bj9j.js
-          grep -q 'apiBase + "/hrc1bj9j/client.js"' hrc1bj9j.js
+          grep -q 'clientDeliveryBaseUrl:' account-config.js
+          grep -q 'clientDeliveryBase + "/hrc1bj9j/client.js"' hrc1bj9j.js
           grep -q 'role !== "admin" && role !== "moderator"' hrc1bj9j.js
           if grep -Fq '/hrc1bj9j/client.js' hrc1bj9j.html; then
             echo "The protected bundle must not be referenced by the public HTML."
