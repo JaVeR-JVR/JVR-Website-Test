@@ -37,3 +37,8 @@ Do not put the bot token into this public website repository. Do not use the tes
 ## Test-origin limitation
 
 GitHub Pages serves this project at a path under `https://javer-jvr.github.io`, which is the same browser origin as the main JVR site. Paths do not isolate localStorage or CORS permissions. Treat this as a test environment only; before real users or real credentials are onboarded, move the test site to its own hostname and change the API CORS allowlist to that exact origin.
+
+
+## Commit notes
+
+Detailed descriptions and public commit SHA mappings for this repository are maintained in the private engineering repository, in its `commits/` directory. Public commit subjects remain concise and technical; the private ledger records the corresponding full change descriptions.
